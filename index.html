@@ -157,11 +157,6 @@
     background:linear-gradient(to bottom,transparent 50%,rgba(13,11,8,.75) 100%);
     pointer-events:none;
   }
-  /* Featured first item — spans 2 cols */
-  .award-photo-item:nth-child(1) {
-    grid-column:1/3;
-    aspect-ratio:unset;
-  }
   /* Lightbox */
   .lightbox {
     position:fixed;inset:0;z-index:8000;
@@ -470,6 +465,10 @@
         <img src="award11.jpeg" alt="4th International Child Art Competition 3rd Prize">
         <div class="award-photo-shine"></div>
       </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(11)">
+        <img src="award12.jpeg" alt="Amrita Sher Gil Award — Indian Art Carnival">
+      <div class="award-photo-shine"></div>
+</div>
     </div>
   </div>
 </section>
@@ -603,7 +602,7 @@
   // Lightbox
   const awardImages = [
     'award1.jpeg','award2.jpeg','award3.jpeg','award4.jpeg','award5.jpeg',
-    'award6.jpeg','award7.jpeg','award8.jpeg','award9.jpeg','award10.jpeg','award11.jpeg'
+    'award6.jpeg','award7.jpeg','award8.jpeg','award9.jpeg','award10.jpeg','award11.jpeg','award12.jpeg'
   ];
   let currentLightbox = 0;
   function openLightbox(idx){
