@@ -20,7 +20,7 @@
 
   body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:0.04;pointer-events:none;z-index:9000; }
 
-  /* NAV — fixed, always visible */
+  /* NAV */
   nav { position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 4rem;background:rgba(13,11,8,0.97);border-bottom:1px solid rgba(201,168,76,0.12); }
   .nav-logo { display:flex;align-items:center;text-decoration:none; }
   .nav-logo img { height:56px;width:auto;display:block; }
@@ -118,6 +118,90 @@
   .award-title { font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:.5rem;color:var(--parchment); }
   .award-body { font-size:.85rem;line-height:1.7;color:var(--muted); }
 
+  /* ===== AWARD PHOTOS SECTION ===== */
+  #award-photos { padding:6rem 4rem;background:linear-gradient(to bottom,var(--ink),var(--charcoal)); }
+  .award-photos-inner { max-width:1400px;margin:0 auto; }
+  .award-photos-grid {
+    margin-top:4rem;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1rem;
+  }
+  .award-photo-item {
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(201,168,76,.15);
+    cursor:pointer;
+    aspect-ratio:3/4;
+    background:var(--charcoal);
+    transition:border-color .4s,transform .4s,box-shadow .4s;
+  }
+  .award-photo-item:hover {
+    border-color:rgba(201,168,76,.5);
+    transform:translateY(-4px);
+    box-shadow:0 24px 48px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.25);
+    z-index:2;
+  }
+  .award-photo-item img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+    display:block;
+    transition:transform .6s ease;
+  }
+  .award-photo-item:hover img { transform:scale(1.04); }
+  .award-photo-shine {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom,transparent 50%,rgba(13,11,8,.75) 100%);
+    pointer-events:none;
+  }
+  /* Featured first item — spans 2 cols */
+  .award-photo-item:nth-child(1) {
+    grid-column:1/3;
+    aspect-ratio:unset;
+  }
+  /* Lightbox */
+  .lightbox {
+    position:fixed;inset:0;z-index:8000;
+    background:rgba(13,11,8,.96);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .4s;
+  }
+  .lightbox.active { opacity:1;pointer-events:all; }
+  .lightbox-img {
+    max-width:90vw;max-height:90vh;
+    object-fit:contain;
+    border:1px solid rgba(201,168,76,.3);
+    box-shadow:0 40px 80px rgba(0,0,0,.8);
+    transform:scale(.95);transition:transform .4s;
+  }
+  .lightbox.active .lightbox-img { transform:scale(1); }
+  .lightbox-close {
+    position:absolute;top:2rem;right:2rem;
+    font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.3em;
+    color:var(--gold);cursor:pointer;opacity:.7;
+    transition:opacity .3s;background:none;border:none;
+    text-transform:uppercase;padding:.5rem 1rem;
+    border:1px solid rgba(201,168,76,.3);
+  }
+  .lightbox-close:hover { opacity:1; }
+  .lightbox-nav {
+    position:absolute;top:50%;transform:translateY(-50%);
+    background:none;border:1px solid rgba(201,168,76,.3);
+    color:var(--gold);font-size:1.4rem;width:48px;height:48px;
+    cursor:pointer;transition:background .3s;display:flex;align-items:center;justify-content:center;
+  }
+  .lightbox-nav:hover { background:rgba(201,168,76,.15); }
+  .lightbox-prev { left:2rem; }
+  .lightbox-next { right:2rem; }
+  .lightbox-counter {
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+    font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;
+    color:var(--gold);opacity:.6;
+  }
+
   /* CERTIFICATIONS */
   #certifications { padding:6rem 4rem;background:linear-gradient(160deg,var(--charcoal),var(--ink)); }
   .certs-inner { max-width:1400px;margin:0 auto; }
@@ -173,7 +257,6 @@
   @keyframes pulse { 0%,100% { opacity:.4; } 50% { opacity:.8; } }
   @keyframes scrollDown { 0% { transform:scaleY(0);transform-origin:top; } 50% { transform:scaleY(1);transform-origin:top; } 51% { transform:scaleY(1);transform-origin:bottom; } 100% { transform:scaleY(0);transform-origin:bottom; } }
 
-  /* REVEAL — starts visible, animates in */
   .reveal { opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease; }
   .reveal.visible { opacity:1;transform:translateY(0); }
 
@@ -182,12 +265,15 @@
     nav { padding:1rem 1.5rem; }
     .nav-links { display:none; }
     #about { grid-template-columns:1fr;gap:3rem;padding:6rem 2rem; }
-    #gallery,#awards,#certifications,#contact { padding:6rem 2rem; }
+    #gallery,#awards,#certifications,#contact,#award-photos { padding:6rem 2rem; }
     .gallery-grid { grid-template-columns:1fr 1fr;grid-auto-rows:200px; }
     .art-card:nth-child(n) { grid-column:auto;grid-row:auto; }
     .form-row { grid-template-columns:1fr; }
     .contact-direct { grid-template-columns:1fr; }
     footer { flex-direction:column;gap:1rem;text-align:center; }
+    .award-photos-grid { grid-template-columns:repeat(2,1fr); }
+    .award-photo-item:nth-child(1) { grid-column:1/3; aspect-ratio:3/4; }
+    .lightbox-nav { display:none; }
   }
 </style>
 </head>
@@ -196,11 +282,20 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">&#8592;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#8594;</button>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#">
     <img src="blankshadow2-removebg-preview.png" alt="">
- </a>
+  </a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#gallery">Gallery</a></li>
@@ -311,15 +406,71 @@
   </div>
   <div class="awards-grid">
     <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2024</div><div class="award-title">KALA NAKSHTHRA Award — IAF Annual Awards</div><p class="award-body">Awarded the prestigious Certificate of KALA NAKSHTHRA for excellence in achievement in the Art Industry by Indian Art Factory at the IAF Annual Awards 2024.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2024</div><div class="award-title">Nandalal Boss Icon Award — Kala Kutumbh Foundation</div><p class="award-body">Awarded Gold position in the 29th International Online Art Competition 2024 (Nandalal Boss Icon Award) by Kala Kutumbh Foundation, Ajmer.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🏆</div><div class="award-year">2024</div><div class="award-title">Vande Mataram Award — Anuragyam, New Delhi</div><p class="award-body">Received the Vande Mataram Award 2024 from Anuragyam, New Delhi, in recognition of outstanding contribution to Art &amp; Craft.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2025</div><div class="award-title">Vande Mataram Award 2025 — Anuragyam, New Delhi</div><p class="award-body">Awarded the Vande Mataram Award 2025 by Anuragyam, New Delhi, India, for continued excellence and remarkable contributions to the arts.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🏅</div><div class="award-year">2025</div><div class="award-title">1st Position — Kalakusum International Online Art Exhibition</div><p class="award-body">Won first place in the Kalakusum International Online Art Exhibition 2025, organised by Kalakusum Art Gallery.</p></div>
     <div class="award-card reveal"><div class="award-icon">🏆</div><div class="award-year">2023</div><div class="award-title">1st Rank — National Art Contest</div><p class="award-body">Awarded Certificate of Appreciation for excellent performance and securing 1st Rank in the National Art Contest 2023, competing against artists across India.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2023</div><div class="award-title">Gold Medal — Indian Art Factory Drawing Category</div><p class="award-body">Awarded Certificate of Appreciation and Gold Medal in the Drawing category, organised by Indian Art Factory in January 2023.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🌟</div><div class="award-year">2023</div><div class="award-title">Indian Star Award — J.P. Art Academy</div><p class="award-body">Awarded Certificate of Appreciation for excellence in performance at the Indian Star Award 2023, presented by J.P. Art Academy.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🏅</div><div class="award-year">2023</div><div class="award-title">1st Rank — National Level Online Art Competition</div><p class="award-body">Awarded Certificate of Appreciation for securing 1st Rank in the National Level Online Art Competition held in January 2023.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥈</div><div class="award-year">2023</div><div class="award-title">2nd Position — National Level Contest, J.P. Art Academy</div><p class="award-body">Awarded Certificate of Appreciation by J.P. Art Academy for securing 2nd position in the National Level contest held in February 2023.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🥈</div><div class="award-year">2023</div><div class="award-title">2nd Position — Kalakusum National Level Online Art Competition</div><p class="award-body">Secured 2nd position in the National Level Online Art Competition and Exhibition by Kalakusum Art Gallery.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🥉</div><div class="award-year">2023</div><div class="award-title">3rd Prize — 4th International Child Art Competition, Anuragyam</div><p class="award-body">Won 3rd Prize (Group D) in the 4th International Child Art Competition &amp; Exhibition 2023, among 2000+ artists from across the world, organised by Anuragyam, New Delhi.</p></div>
+    <div class="award-card reveal"><div class="award-icon">🥉</div><div class="award-year">2024</div><div class="award-title">Bronze Medal — 27 Art Point National Online Art Competition</div><p class="award-body">Won Bronze Medal in the 9th All India Online Art Competition held by 27 Art Point for the year 2024.</p></div>
     <div class="award-card reveal"><div class="award-icon">🌍</div><div class="award-year">2022</div><div class="award-title">7th Place — International Art Contest</div><p class="award-body">Awarded Certificate of Appreciation for securing 7th place in the International Art Contest held in May 2022, among competitors from across the globe.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🎖️</div><div class="award-year">2022</div><div class="award-title">Gold Medal — International Arts Contest</div><p class="award-body">Awarded Certificate of Recognition by the Government of India and received gold medals for outstanding participation in the International Arts Contest held in March 2022.</p></div>
-    <div class="award-card reveal"><div class="award-icon">⭐</div><div class="award-year">2023</div><div class="award-title">Top 25 Artists of India — Rising Star</div><p class="award-body">Awarded Certificate of Appreciation for being recognised as one of the Top 25 Artists of India in the prestigious Rising Star programme.</p></div>
-    <div class="award-card reveal"><div class="award-icon">✦</div><div class="award-year">2023</div><div class="award-title">2nd Place — Kalakusum Art Gallery National Competition</div><p class="award-body">Awarded Certificate of Appreciation for achieving 2nd place in the National Level Online Art Competition by Kalakusum Art Gallery.</p></div>
+  </div>
+</section>
+
+<!-- AWARD PHOTOS -->
+<section id="award-photos">
+  <div class="award-photos-inner">
+    <div class="section-header reveal">
+      <p class="section-label">In the Spotlight</p>
+      <h2 class="section-title">Moments of <em>Triumph</em></h2>
+    </div>
+    <div class="award-photos-grid">
+      <div class="award-photo-item reveal" onclick="openLightbox(0)">
+        <img src="award1.jpeg" alt="IAF Annual Awards 2024 — KALA NAKSHTHRA Award">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(1)">
+        <img src="award2.jpeg" alt="Nandalal Boss Icon Award 2024">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(2)">
+        <img src="award3.jpeg" alt="Vande Mataram Award 2024">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(3)">
+        <img src="award4.jpeg" alt="National Art Contest 1st Rank">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(4)">
+        <img src="award5.jpeg" alt="27 Art Point Bronze Medal 2024">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(5)">
+        <img src="award6.jpeg" alt="Kalakusum 2nd Position">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(6)">
+        <img src="award7.jpeg" alt="Award Collection">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(7)">
+        <img src="award8.jpeg" alt="Featured in Anuragyam Coffee Table Book">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(8)">
+        <img src="award9.jpeg" alt="Vande Mataram Award 2025">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(9)">
+        <img src="award10.jpeg" alt="Kalakusum 1st Position 2025">
+        <div class="award-photo-shine"></div>
+      </div>
+      <div class="award-photo-item reveal" onclick="openLightbox(10)">
+        <img src="award11.jpeg" alt="4th International Child Art Competition 3rd Prize">
+        <div class="award-photo-shine"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -410,19 +561,16 @@
   document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
   function animateRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing);}
   animateRing();
-  document.querySelectorAll('a,button,.art-card,.award-card,.cert-item,.expertise-item').forEach(el=>{
+  document.querySelectorAll('a,button,.art-card,.award-card,.cert-item,.expertise-item,.award-photo-item').forEach(el=>{
     el.addEventListener('mouseenter',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='50px';ring.style.height='50px';});
     el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
   });
 
-  // Scroll reveal — trigger on scroll into view
+  // Scroll reveal
   const revealEls = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
     });
   },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
   revealEls.forEach(el=>obs.observe(el));
@@ -436,16 +584,9 @@
   let currentT=0;
   function changeTestimonial(i){
     currentT=i;
-    const qt=document.getElementById('quoteText');
-    const qa=document.getElementById('quoteAuthor');
-    const qr=document.getElementById('quoteRole');
+    const qt=document.getElementById('quoteText'),qa=document.getElementById('quoteAuthor'),qr=document.getElementById('quoteRole');
     qt.style.opacity='0';qa.style.opacity='0';qr.style.opacity='0';
-    setTimeout(()=>{
-      qt.textContent=testimonials[i].quote;
-      qa.textContent=testimonials[i].author;
-      qr.textContent=testimonials[i].role;
-      qt.style.opacity='1';qa.style.opacity='1';qr.style.opacity='1';
-    },300);
+    setTimeout(()=>{qt.textContent=testimonials[i].quote;qa.textContent=testimonials[i].author;qr.textContent=testimonials[i].role;qt.style.opacity='1';qa.style.opacity='1';qr.style.opacity='1';},300);
     document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
   }
   document.querySelectorAll('.testimonial-quote,.testimonial-author,.testimonial-role').forEach(el=>{el.style.transition='opacity .3s';});
@@ -455,11 +596,43 @@
   function handleSubmit(e){
     e.preventDefault();
     const btn=e.target.querySelector('.btn-submit');
-    btn.textContent='Enquiry Sent — Thank You';
-    btn.style.background='#4a7a4a';
-    btn.style.color='#fff';
+    btn.textContent='Enquiry Sent — Thank You';btn.style.background='#4a7a4a';btn.style.color='#fff';
     setTimeout(()=>{btn.textContent='Send Enquiry';btn.style.background='';btn.style.color='';e.target.reset();},3000);
   }
+
+  // Lightbox
+  const awardImages = [
+    'award1.jpeg','award2.jpeg','award3.jpeg','award4.jpeg','award5.jpeg',
+    'award6.jpeg','award7.jpeg','award8.jpeg','award9.jpeg','award10.jpeg','award11.jpeg'
+  ];
+  let currentLightbox = 0;
+  function openLightbox(idx){
+    currentLightbox = idx;
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightboxImg').src = awardImages[idx];
+    document.getElementById('lightboxCounter').textContent = (idx+1) + ' / ' + awardImages.length;
+    lb.classList.add('active');
+    document.body.style.overflow='hidden';
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow='';
+  }
+  function lightboxNav(dir){
+    currentLightbox = (currentLightbox + dir + awardImages.length) % awardImages.length;
+    document.getElementById('lightboxImg').src = awardImages[currentLightbox];
+    document.getElementById('lightboxCounter').textContent = (currentLightbox+1) + ' / ' + awardImages.length;
+  }
+  document.getElementById('lightbox').addEventListener('click',function(e){
+    if(e.target===this) closeLightbox();
+  });
+  document.addEventListener('keydown',function(e){
+    const lb=document.getElementById('lightbox');
+    if(!lb.classList.contains('active')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') lightboxNav(-1);
+    if(e.key==='ArrowRight') lightboxNav(1);
+  });
 </script>
 </body>
 </html>
