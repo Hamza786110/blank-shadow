@@ -267,7 +267,7 @@
     .contact-direct { grid-template-columns:1fr; }
     footer { flex-direction:column;gap:1rem;text-align:center; }
     .award-photos-grid { grid-template-columns:repeat(2,1fr); }
-    .award-photo-item:nth-child(1) { grid-column:1/3; aspect-ratio:3/4; }
+    /* .award-photo-item:nth-child(1) { grid-column:1/3; aspect-ratio:3/4; } */
     .lightbox-nav { display:none; }
   }
 </style>
@@ -298,7 +298,7 @@
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Acquire</a></li>
   </ul>
-</nav>
+</nav>s
 
 <!-- HERO -->
 <section id="hero">
@@ -550,15 +550,15 @@
       <h2 class="section-title">Begin the <em>Conversation</em></h2>
     </div>
     <p class="contact-intro reveal">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
-    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+    <form class="contact-form reveal" action="https://formspree.io/f/mnjojgqa" method="POST">
       <div class="form-row">
-        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" placeholder="Your first name" required></div>
-        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" placeholder="Your last name" required></div>
+        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" name="first_name" placeholder="Your first name" required></div>
+        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" name="last_name" placeholder="Your last name" required></div>
       </div>
-      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com" required></div>
+      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" name="email" placeholder="your@email.com" required></div>
       <div class="form-group">
         <label class="form-label">Nature of Enquiry</label>
-        <select class="form-select form-input">
+        <select class="form-select form-input" name="enquiry_type">
           <option value="">Select a category</option>
           <option>Purchase an Existing Work</option>
           <option>Commission a New Work</option>
@@ -568,15 +568,15 @@
           <option>General Enquiry</option>
         </select>
       </div>
-      <div class="form-group"><label class="form-label">Your Message</label><textarea class="form-textarea form-input" placeholder="Share which work has caught your eye, or describe the vision you carry..."></textarea></div>
+      <div class="form-group"><label class="form-label">Your Message</label><textarea class="form-textarea form-input" name="message" placeholder="Share which work has caught your eye, or describe the vision you carry..."></textarea></div>
       <button class="btn-submit" type="submit">Send Enquiry</button>
     </form>
     <div class="contact-direct reveal">
-      <div><div class="contact-method-label">Email</div><div class="contact-method-value"><a href="mailto:amindesign72@gmail.com">amindesign72@gmail.com</a></div></div>
+      <div><div class="contact-method-label">Email</div><div class="contact-method-value"><a href="mailto:adsn.hollywood@gmail.com">dsn.hollywood@gmail.com</a></div></div>
       <div><div class="contact-method-label">Phone</div><div class="contact-method-value"><a href="tel:+918200718011">+91 82007 18011</a></div></div>
       <div><div class="contact-method-label">Studio</div><div class="contact-method-value">Kanodar, Palanpur<br>North Gujarat, India</div></div>
     </div>
-  </div>
+  </div> 
 </section>
 
 <!-- FOOTER -->
