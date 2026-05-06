@@ -17,8 +17,6 @@
   html { scroll-behavior: smooth; }
   body { font-family: 'Questrial', sans-serif; background: var(--ink); color: var(--parchment); overflow-x: hidden; cursor: default; }
 
-  .cursor { width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:screen; }
-  .cursor-ring { width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;mix-blend-mode:screen;opacity:.6; }
 
   body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:0.04;pointer-events:none;z-index:9000; }
 
@@ -420,15 +418,6 @@
       </div>
     </div>
   </div>
-  <!-- <div class="gallery-grid">
-    <div class="art-card reveal"><div class="art-bg">🌌</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Eternal Dusk</div><div class="art-meta">Acrylic on Canvas · 2023</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">🌊</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Tidal Memory</div><div class="art-meta">Watercolour · 2022</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">🔥</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Phoenix Ascending</div><div class="art-meta">Mixed Media · 2023</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">🌿</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Garden of Silence</div><div class="art-meta">Acrylic · 2021</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">⚡</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Storm Within</div><div class="art-meta">Acrylic on Canvas · 2024</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">🌙</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Lunar Whisper</div><div class="art-meta">Ink on Paper · 2022</div><div class="art-price">Available — Inquire</div></div></div>
-    <div class="art-card reveal"><div class="art-bg">✨</div><div class="art-overlay"></div><div class="art-info"><div class="art-title">Constellation</div><div class="art-meta">Mixed Media · 2024</div><div class="art-price">Available — Inquire</div></div></div>
-  </div> -->
   <div style="margin-top:3rem;text-align:center;" class="reveal">
     <a href="#contact" class="btn-outline">Inquire About a Work</a>
   </div>
@@ -670,27 +659,6 @@
 </footer>
 
 <script>
-  // Custom cursor
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
-  function animateRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing);}
-  animateRing();
-  document.querySelectorAll('a,button,.art-card,.award-card,.cert-item,.expertise-item,.award-photo-item').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{cursor.style.width='18px';cursor.style.height='18px';ring.style.width='50px';ring.style.height='50px';});
-    el.addEventListener('mouseleave',()=>{cursor.style.width='10px';cursor.style.height='10px';ring.style.width='36px';ring.style.height='36px';});
-  });
-
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{    
-      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
-    });
-  },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
-  revealEls.forEach(el=>obs.observe(el));
-
   // Testimonials
   const testimonials=[
     {quote:"His portraits carry a kind of silence — as though the subject is still breathing inside the canvas. I have never seen anything like it.",author:"— Art Collector",role:"Gujarat, India"},
