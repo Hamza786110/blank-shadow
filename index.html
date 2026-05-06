@@ -20,8 +20,6 @@
 
   body::before { content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:0.04;pointer-events:none;z-index:9000; }
 
-  /* NAV */
-
    nav { position:fixed;top:16px;left:50%;transform:translateX(-50%);right:unset;width:calc(100% - 48px);max-width:1100px;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:0.5rem 2rem 0.5rem 1rem;background:rgba(13,11,8,0.6);border:1px solid rgba(201,168,76,0.18);border-radius:16px;backdrop-filter:blur(12px);box-sizing:border-box; }
     .nav-logo { display:flex;align-items:center;text-decoration:none; }
     .nav-logo img { height:44px;width:auto;display:block; }
@@ -680,7 +678,6 @@
     btn.textContent='Enquiry Sent — Thank You';btn.style.background='#4a7a4a';btn.style.color='#fff';
     setTimeout(()=>{btn.textContent='Send Enquiry';btn.style.background='';btn.style.color='';e.target.reset();},3000);
   }
-  // Scroll reveal — ADD THIS
 const revealEls = document.querySelectorAll('.reveal');
 const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => {
@@ -689,7 +686,6 @@ const obs = new IntersectionObserver((entries) => {
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 revealEls.forEach(el => obs.observe(el));
 
-  // Lightbox
   const awardImages = [
     'award1.jpeg','award2.jpeg','award3.jpeg','award4.jpeg','award5.jpeg',
     'award6.jpeg','award7.jpeg','award8.jpeg','images/award9.jpeg','award10.jpeg','award11.jpeg','award12.jpeg'
