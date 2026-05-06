@@ -275,9 +275,6 @@
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
@@ -683,6 +680,14 @@
     btn.textContent='Enquiry Sent — Thank You';btn.style.background='#4a7a4a';btn.style.color='#fff';
     setTimeout(()=>{btn.textContent='Send Enquiry';btn.style.background='';btn.style.color='';e.target.reset();},3000);
   }
+  // Scroll reveal — ADD THIS
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => obs.observe(el));
 
   // Lightbox
   const awardImages = [
