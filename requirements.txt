@@ -1,0 +1,7 @@
+fastapi[standard]
+motor
+pyjwt
+pwdlib[argon2]
+authlib
+pydantic-settings
+itsdangerous
