@@ -1,0 +1,17 @@
+[project]
+name = "blank-shadow"
+version = "0.1.0"
+description = "digital art portfolio that promotes the artist's work and creates opportunities for professional recognition and commissions."
+authors = [
+    { name = "Hamza Nathwala", email = "hamza.parvezali@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "authlib>=1.9.10",
+    "fastapi[standard]>=0.165.0",
+    "itsdangerous>=2.2.0",
+    "motor>=3.7.1",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+]
