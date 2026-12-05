@@ -1,0 +1,19 @@
+# mongodb connection manager, it tells our application where the database is and how to connect to it
+
+from motor.motor_asyncio import AsyncIOMotorClient # mongodb client for async operations
+from backend.config import settings # import settings from config.py to access environment variables
+
+client: AsyncIOMotorClient | None = None # client variable to hold the mongodb client instance, initialized as None
+
+def connect()-> None:
+    global client # want to modify client outside of this function
+    client = AsyncIOMotorClient(settings.mongodb_uri,serverSelectionTimeoutMS=5000) # creates the MongoDB client using the URI obtained from your .env through Pydantic Settings.
+
+
+def close() -> None:
+    if client is not None:
+        client.close()
+
+
+def get_db():
+    return client[settings.db_name]
