@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Blank Shadow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Questrial&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="back" href="index.html">Back to the gallery</a>
+
+  <main class="card">
+    <section id="guest-view">
+      <h1 id="title"></h1>
+      <p class="switch">
+        <span id="switch-text"></span>
+        <a href="#" id="switch-link"></a>
+      </p>
+      <p id="message" class="message" role="alert"></p>
+
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+        <div class="pw">
+          <input type="password" id="login-password" placeholder="Enter your password" aria-label="Password" autocomplete="current-password" required>
+          <button type="button" class="toggle" data-target="login-password" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="slash" d="M4 4l16 16"/>
+            </svg>
+          </button>
+        </div>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+
+      <form id="register-form" hidden>
+        <div class="row">
+          <input type="text" id="reg-first" placeholder="First name" aria-label="First name" autocomplete="given-name" required>
+          <input type="text" id="reg-last" placeholder="Last name" aria-label="Last name" autocomplete="family-name">
+        </div>
+        <input type="email" id="reg-email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+        <div class="pw">
+          <input type="password" id="reg-password" placeholder="Create a password (8+ characters)" aria-label="Password" minlength="8" autocomplete="new-password" required>
+          <button type="button" class="toggle" data-target="reg-password" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="slash" d="M4 4l16 16"/>
+            </svg>
+          </button>
+        </div>
+        <label class="terms">
+          <input type="checkbox" id="reg-terms" required>
+          <span>I agree to the Terms &amp; Conditions</span>
+        </label>
+        <button type="submit" class="primary">Create account</button>
+      </form>
+    </section>
+
+    <section id="user-view" hidden>
+      <h1 id="welcome"></h1>
+      <p id="user-email" class="muted"></p>
+      <a class="primary" href="index.html">Back to the gallery</a>
+      <button type="button" id="logout-btn" class="ghost">Log out</button>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

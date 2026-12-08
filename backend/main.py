@@ -1,15 +1,19 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
-from backend.db import database
+from controller import auth_controller
+from db import database
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    database.connect()      # runs at startup
-    yield                   # app serves requests here
-    database.close()        # runs at shutdown
+    database.connect()
+    await database.create_indexes()
+    yield
+    database.close()
 
 
 app = FastAPI(lifespan=lifespan)
+app.include_router(auth_controller.router)
 
 
 @app.get("/")

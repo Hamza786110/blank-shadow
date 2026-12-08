@@ -1,7 +1,6 @@
 # mongodb connection manager, it tells our application where the database is and how to connect to it
-
 from motor.motor_asyncio import AsyncIOMotorClient # mongodb client for async operations
-from backend.config import settings # import settings from config.py to access environment variables
+from config import settings # import settings from config.py to access environment variables
 
 client: AsyncIOMotorClient | None = None # client variable to hold the mongodb client instance, initialized as None
 
@@ -16,4 +15,7 @@ def close() -> None:
 
 
 def get_db():
-    return client[settings.db_name]
+    return client[settings.mongodb_name]
+
+async def create_indexes() -> None:
+    await get_db().users.create_index("email", unique=True)
