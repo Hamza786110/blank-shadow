@@ -2,7 +2,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from controller import auth_controller
 from db import database
-
+from fastapi.middleware.cors import CORSMiddleware
+from config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,6 +16,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.include_router(auth_controller.router)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.frontend_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 @app.get("/")
 def home():

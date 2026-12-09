@@ -19,3 +19,7 @@ def get_db():
 
 async def create_indexes() -> None:
     await get_db().users.create_index("email", unique=True)
+    await get_db().password_reset_tokens.create_index("token_hash", unique=True)
+    await get_db().password_reset_tokens.create_index("expires_at", expireAfterSeconds=0)
+
+    

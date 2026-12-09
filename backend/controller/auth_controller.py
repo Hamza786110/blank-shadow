@@ -1,10 +1,11 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends,BackgroundTasks
 from fastapi.security import OAuth2PasswordRequestForm
 
 from auth.dependencies import get_current_user
 from auth.security import create_access_token
-from schemas.user import PasswordChange, TokenResponse, UserCreate, UserPublic
-from service import auth_service
+from schemas.user import PasswordChange, TokenResponse, UserCreate, UserPublic,ForgotPasswordRequest, ResetPasswordRequest
+from service import auth_service , password_reset_service
+from service.email_service import send_reset_email
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -32,3 +33,17 @@ async def update_password(
 ):
     await auth_service.change_password(user, data.old_password, data.new_password)
     return {"message": "Password updated"}
+
+@router.post("/forgot-password")
+async def forgot_password(data: ForgotPasswordRequest, background_tasks: BackgroundTasks):
+    token = await password_reset_service.create_reset_token(data.email)
+    if token:
+        background_tasks.add_task(send_reset_email, data.email, token)
+    # same answer whether or not the email exists
+    return {"message": "If that email is registered, a reset link has been sent."}
+
+
+@router.post("/reset-password")
+async def reset_password(data: ResetPasswordRequest):
+    await password_reset_service.reset_password(data.token, data.new_password)
+    return {"message": "Password updated. You can now log in."}

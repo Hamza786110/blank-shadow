@@ -1,7 +1,8 @@
-from datetime import datetime, timedelta, timezone
 import jwt
+import hashlib
+import secrets
+from datetime import datetime, timedelta, timezone
 from pwdlib import PasswordHash
-
 from config import settings
 
 password_hash = PasswordHash.recommended()  # Argon2
@@ -30,3 +31,9 @@ def decode_access_token(token: str) -> dict:
     return jwt.decode(
         token, settings.jwt_secret, algorithms=[settings.jwt_algorithm]
     )
+
+def generate_token() -> str:
+    return secrets.token_urlsafe(32)
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()

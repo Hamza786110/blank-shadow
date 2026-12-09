@@ -7,6 +7,12 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
 
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str   # copy the constraints from your PasswordChange.new_password
 
 class UserPublic(BaseModel):
     id: str
