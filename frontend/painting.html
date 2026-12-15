@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painting · Blank—Shadow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <a class="back" href="gallery.html">Back to the gallery</a>
+  <main class="detail" id="detail"><p class="empty">Loading…</p></main>
+  <dialog id="login-prompt">
+    <h2>Sign in to continue</h2>
+    <p>Please sign in to reserve or purchase original artwork. This painting will be added to your cart after you log in.</p>
+    <div class="row"><a class="btn" href="login.html">Log in</a><button class="btn ghost" id="close-prompt">Not now</button></div>
+  </dialog>
+  <div id="site-footer"></div>
+  <script src="js/paintings-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/painting.js"></script>
+</body>
+</html>

@@ -21,5 +21,9 @@ async def create_indexes() -> None:
     await get_db().users.create_index("email", unique=True)
     await get_db().password_reset_tokens.create_index("token_hash", unique=True)
     await get_db().password_reset_tokens.create_index("expires_at", expireAfterSeconds=0)
+    col = get_db().refresh_tokens  # adapt: however you reach your database
+    await col.create_index("token_hash", unique=True)
+    await col.create_index("expires_at", expireAfterSeconds=0)  # MongoDB auto-deletes expired docs
+    await col.create_index("user_id")
 
-    
+
