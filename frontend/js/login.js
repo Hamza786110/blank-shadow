@@ -32,6 +32,14 @@ function showUser(user) {
 async function signIn(email, password) {
   const user = await login(email, password);
   if (!user) throw new Error("Could not load your account. Please try again.");
+
+  // Sent here from a painting or the cart? Go back there.
+  const next = sessionStorage.getItem("bs_return");
+  sessionStorage.removeItem("bs_return");
+  if (next && new URL(next, location.href).origin === location.origin) {
+    location.href = next;
+    return;
+  }
   showUser(user);
 }
 
