@@ -1,53 +1,82 @@
-/* Home page only. Shared bits are in site.css */
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;
-  padding:clamp(2.5rem,6vw,5rem) var(--pad)}
-.hero h1{font-size:clamp(3.5rem,8vw,7.5rem);line-height:.95;margin:1.25rem 0 1.75rem}
-.lede{color:var(--ink-muted);max-width:25rem}
+/* Home page only. Shared bits are in theme.css and site.css */
+
+/* front: "Hello" + the artist + animated portrait */
+.front{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:center;
+  padding:clamp(2.5rem,6vw,5rem) var(--pad);min-height:calc(100vh - 4.6rem);min-height:calc(100svh - 4.6rem);
+  overflow-x:clip}     /* the glow and sparkles reach past the edge of the screen: never let them cause sideways scrolling */
+.greet{font-size:clamp(3.4rem,7.6vw,7rem);line-height:1;margin:1.1rem 0 1.5rem}
+.greet .hello,.greet .iam{display:block}
+.greet .hello em{font-style:italic;color:var(--gold-light)}
+.greet .iam{font-size:.42em;line-height:1.2;color:var(--ink-muted);margin-top:.45em}
+.greet .iam b{font-weight:400;color:var(--ink)}
+.lede{color:var(--ink-muted);max-width:32rem}
 .actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.25rem}
-.hero-art{justify-self:end;width:min(100%,calc(min(72vh,42rem)*.8))}
-.stage{position:relative;aspect-ratio:4/5;background:var(--bg-raised);border:1px solid var(--line);overflow:hidden;touch-action:pan-y}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .9s cubic-bezier(.65,0,.35,1);user-select:none;-webkit-user-drag:none}
-.arrow{position:absolute;top:50%;translate:0 -50%;z-index:2;width:2.6rem;height:2.6rem;border-radius:50%;cursor:pointer;
-  background:rgba(12,11,10,.55);color:var(--ink);border:1px solid var(--line);font:300 1.5rem/1 var(--serif);
-  display:grid;place-items:center;opacity:.75;transition:opacity .3s,border-color .3s}
-.arrow:hover{opacity:1;border-color:var(--gold)}
-.arrow.prev{left:.75rem}.arrow.next{right:.75rem}
-.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem}
-.caption{color:var(--ink-muted);font-size:.82rem;transition:color .3s}
-.caption:hover{color:var(--gold)}
-.dots{display:flex;gap:.25rem}
-.dots button{position:relative;width:2.25rem;height:1.5rem;background:none;border:0;cursor:pointer}
-.dots button::after,.dots button::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px}
-.dots button::after{background:var(--line)}
-.dots button::before{z-index:1;background:var(--gold);transform:scaleX(0);transform-origin:left}
-/* the 5 second timer IS this animation: when it ends, the next painting shows */
-.dots button[aria-current="true"]::before{animation:heroFill var(--hero-ms,5000ms) linear forwards}
-.hero-art:hover .dots button[aria-current="true"]::before,
-.hero-art:focus-within .dots button[aria-current="true"]::before{animation-play-state:paused}
-@keyframes heroFill{to{transform:scaleX(1)}}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{justify-self:start;width:100%;max-width:30rem}}
+
+/* text rises in one line at a time (home.js adds .go once the intro film has finished) */
+.front:not(.go) .rise{opacity:0}
+.front.go .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*130ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+/* the portrait: an arch that rises like a curtain, develops from dark to colour, then drifts slowly.
+   A gold outline and a glow follow. On desktop the layers shift gently with the mouse. */
+.front-art{position:relative;justify-self:center;width:min(100%,25rem);aspect-ratio:4/5;--mx:0;--my:0}
+.front-art .arch{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:var(--bg-raised);clip-path:inset(100% 0 0 0)}
+.front.go .arch{animation:curtain 1.5s cubic-bezier(.7,0,.2,1) .15s forwards}
+@keyframes curtain{to{clip-path:inset(0)}}
+.front-art .shift{position:absolute;inset:0;transform:translate(calc(var(--mx)*-12px),calc(var(--my)*-8px)) scale(1.04);transition:transform .5s ease-out}
+.front-art .photo{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.25);filter:brightness(.4) saturate(.6)}
+.front.go .photo{animation:develop 2.4s ease .15s forwards,drift 20s ease-in-out 2.6s infinite alternate}
+@keyframes develop{to{transform:scale(1.06);filter:none}}
+@keyframes drift{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+.front-art .ring{position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px 999px 0 0;opacity:0;translate:0 0;
+  transform:translate(calc(var(--mx)*10px),calc(var(--my)*7px));transition:transform .5s ease-out}
+.front.go .ring{animation:ringIn 1.3s ease 1.1s forwards}
+@keyframes ringIn{to{opacity:.75;translate:1.1rem 1.1rem}}
+.front-art .glow{position:absolute;inset:-14% -22%;background:radial-gradient(closest-side,rgba(197,160,89,.24),transparent 72%);opacity:0;pointer-events:none}
+.front.go .glow{animation:glowIn 2s ease .4s forwards,pulse 7s ease-in-out 2.4s infinite alternate}
+@keyframes glowIn{to{opacity:1}}
+@keyframes pulse{from{opacity:1}to{opacity:.55}}
+.mote{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold-light);opacity:0;pointer-events:none}
+.mote.m1{left:-8%;top:68%}.mote.m2{left:104%;top:30%;width:4px;height:4px}.mote.m3{left:92%;top:82%}
+.mote.m4{left:-3%;top:22%;width:3px;height:3px}.mote.m5{left:50%;top:104%;width:4px;height:4px}
+.front.go .mote{animation:mote 9s ease-in-out infinite}
+.front.go .m2{animation-delay:1.5s}.front.go .m3{animation-delay:3s}.front.go .m4{animation-delay:4.5s}.front.go .m5{animation-delay:6s}
+@keyframes mote{0%{opacity:0;transform:translateY(0)}25%{opacity:.8}75%{opacity:.5}100%{opacity:0;transform:translateY(-90px)}}
+@media(max-width:850px){.front{grid-template-columns:1fr;min-height:0}.front-art{justify-self:start;width:min(100%,21rem);margin:.5rem 1.1rem 0 0}}
 @media(prefers-reduced-motion:reduce){
-  .slide{transition:none}
-  .dots button::before{opacity:0}
-  .dots button[aria-current="true"]::after{background:var(--gold)}
+  .front:not(.go) .rise{opacity:1}
+  .front.go .rise,.front.go .arch,.front.go .photo,.front.go .ring,.front.go .glow{animation:none}
+  .front-art .arch{clip-path:none}
+  .front-art .photo{transform:scale(1.04);filter:none}
+  .front-art .ring{opacity:.75;translate:1.1rem 1.1rem}
+  .front-art .glow{opacity:1}
+  .mote{display:none}
+  .front-art .shift,.front-art .ring{transition:none}
 }
 
 /* sections */
-.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.block-head .eyebrow{margin-bottom:.6rem}
 
-/* selected works */
-.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);align-items:end}
-@media(max-width:850px){.picks{grid-template-columns:1fr;align-items:start}}
-.pick{display:block}
+/* Big 4: one row. Each painting's width is proportional to its shape (flex-grow = width/height),
+   so all four are exactly the same height: no cropping and no empty gaps. */
+.big4{--gap:clamp(1rem,2vw,1.75rem);display:flex;gap:var(--gap);align-items:flex-start}
+.big4 .row{display:contents}
+.pick{display:block;flex:var(--g) 1 0%;min-width:0}
 .pick .frame{aspect-ratio:var(--ratio);overflow:hidden;background:var(--bg-raised);border:1px solid var(--line)}
 .pick img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .pick:hover img{transform:scale(1.04)}
 .pick h3{font-size:1.6rem;margin-top:.9rem}
-.pick .meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-muted);font-size:.9rem}
-.price{color:var(--gold)}
-.sold{text-decoration:line-through;text-decoration-color:var(--line);color:var(--ink-muted)}
-.status{font-size:.8rem;letter-spacing:.12em}
+.pick .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;color:var(--ink-muted);font-size:.9rem}
+@media(max-width:850px){      /* two rows of two */
+  .big4{display:block}
+  .big4 .row{display:flex;gap:var(--gap);align-items:flex-start}
+  .big4 .row+.row{margin-top:calc(var(--gap)*1.75)}
+}
+@media(max-width:560px){      /* one column */
+  .big4 .row{display:block}
+  .big4 .row+.row,.pick+.pick{margin-top:2rem}
+}
 
 /* honors */
 .honors{list-style:none;padding:0;margin:2.5rem 0 1.75rem;border-bottom:1px solid var(--line)}
@@ -55,13 +84,39 @@
 .honors li span:first-child{font:400 1.45rem var(--serif)}
 .yr{color:var(--ink-muted);font-size:.9rem}
 
-/* artist */
-.artist{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(2rem,5vw,4rem);align-items:center}
-.portrait{aspect-ratio:4/5;overflow:hidden;background:var(--bg-raised);border:1px solid var(--line)}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-.artist h2{margin:.9rem 0 1.25rem}
-.bio{color:var(--ink-muted);max-width:30rem;margin-bottom:1.25rem}
-@media(max-width:850px){.artist{grid-template-columns:1fr}.portrait{max-width:22rem}}
+/* words from the community: rotates by itself. All quotes are stacked in one grid cell, so the box is as tall as the longest quote
+   and the author line always sits right under its own quote. */
+.community{text-align:center;max-width:58rem;margin:0 auto}
+.community .tslides{display:grid;margin-top:2.25rem}
+.community .tslide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s .5s}
+.community .tslide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.community .quote{position:relative;margin:0 0 1.5rem;font:italic 300 clamp(1.5rem,3.2vw,2.5rem)/1.45 var(--serif)}
+.community .quote::before{content:"\201C";position:absolute;left:50%;top:-.55em;translate:-50% 0;font-size:5.5rem;line-height:1;color:var(--gold);opacity:.28}
+.community .who{color:var(--gold);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase}
+.community .role{color:var(--ink-muted);font-size:.85rem;margin-top:.3rem}
+.community .tdots{display:flex;justify-content:center;margin-top:1.75rem}
+.community .tdots button{width:1.5rem;height:1.5rem;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.community .tdots button::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line-gold);transition:background .3s,transform .3s}
+.community .tdots button[aria-current="true"]::after{background:var(--gold);transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){.community .tslide,.community .tslide.on{transition:none}}
 
-/* contact */
-#contact .btn{margin-top:1.75rem}
+/* enquiry: "Begin the Conversation" */
+.enquiry{position:relative;margin-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(2rem,5vw,4rem)}
+.enquiry::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 38%,rgba(197,160,89,.07),transparent)}
+.enquiry-inner{position:relative;max-width:44rem;margin:0 auto;text-align:center}
+.enquiry h2 em{font-style:italic;color:var(--gold-light)}
+.enquiry .eyebrow{margin-bottom:.9rem}
+.enquiry-intro{color:var(--ink-muted);font-style:italic;margin:1.25rem auto 2.5rem;max-width:36rem}
+.enquiry-form{text-align:left}
+.enquiry-form .btn{width:100%;margin-top:.5rem;padding:1.1rem 2rem;letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+.enquiry-form .btn[disabled]{opacity:.6}
+.form-note{min-height:1.6em;margin-top:1rem;text-align:center;font-size:.95rem;color:var(--ink-muted)}
+.form-note.ok{color:#8fbf8f}
+.form-note.err{color:#d98a7a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}   /* spam trap: real people never see or fill this */
+.direct{margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.direct dt{color:var(--gold);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.4rem}
+.direct dd{margin:0;color:var(--ink-muted);font-size:.92rem}
+.direct a:hover{color:var(--gold)}
+@media(max-width:700px){.direct{grid-template-columns:1fr;gap:1.5rem}}

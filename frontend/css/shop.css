@@ -1,3 +1,8 @@
+/* Painting detail page and cart page. Buttons, dialog, forms, toast are in theme.css */
+.back{display:inline-block;padding:1.5rem var(--pad) 0;color:var(--ink-muted)}
+.back:hover{color:var(--gold)}
+
+/* painting detail */
 .detail{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);padding:3rem var(--pad);align-items:start}
 @media(max-width:850px){.detail{grid-template-columns:1fr}}
 .detail figure img{width:100%;height:auto}
@@ -8,32 +13,33 @@
 .info .big-price{font:400 2rem var(--serif);color:var(--gold);margin:1.5rem 0 .25rem}
 .info .desc{margin:1.5rem 0;max-width:34rem}
 .facts{border-top:1px solid var(--line);margin:1.5rem 0}
-.facts div{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--line);color:var(--ink-muted)}
-.facts b{font-weight:300;color:var(--ink)}
-.btn{display:inline-block;background:var(--gold);color:#17120a;border:0;padding:.95rem 2rem;font:400 .95rem var(--sans);letter-spacing:.08em;cursor:pointer;transition:filter .3s}
-.btn:hover{filter:brightness(1.1)}
-.btn[disabled]{background:transparent;color:var(--ink-muted);border:1px solid var(--line);cursor:not-allowed}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.back{display:inline-block;padding:1.5rem var(--pad) 0;color:var(--ink-muted)}
-.back:hover{color:var(--gold)}
-dialog{background:var(--bg-raised);color:var(--ink);border:1px solid var(--line);padding:2rem;max-width:26rem;margin:auto}
-dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog h2{font-size:1.8rem;margin-bottom:.75rem}
-dialog .row{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);color:var(--ink-muted)}
+.facts b{font-weight:300;color:var(--ink);text-align:right}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
 
 /* cart */
 .cart-wrap{padding:3rem var(--pad);max-width:64rem}
 .cart-wrap h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:2rem}
+.cart-wrap h2{font-size:clamp(1.7rem,3vw,2.2rem);margin:3.5rem 0 1rem}
 .line{display:grid;grid-template-columns:96px 1fr auto;gap:1.25rem;align-items:center;padding:1.25rem 0;border-top:1px solid var(--line)}
 .line img{width:96px;height:96px;object-fit:cover}
-.line h2{font-size:1.5rem}
-.line .rm{background:none;border:0;color:var(--ink-muted);cursor:pointer;font:inherit;text-decoration:underline;margin-top:.25rem}
+.line h3{font-size:1.5rem}
+.line .sub{margin-top:.1rem;font-size:.9rem}
+.line .rm{background:none;border:0;color:var(--ink-muted);cursor:pointer;font:inherit;text-decoration:underline;margin-top:.25rem;padding:0}
+.line .rm:hover{color:var(--gold)}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:1.25rem 0;font:400 1.6rem var(--serif)}
 .demo-note{border:1px solid var(--gold);color:var(--gold);padding:.9rem 1.1rem;margin:2rem 0 1.5rem;font-size:.92rem}
-fieldset{border:0;margin:0 0 1.5rem;padding:0}
-legend{font:400 1.4rem var(--serif);margin-bottom:.75rem}
+fieldset{border:0;margin:0 0 1.75rem;padding:0}
+legend{font:400 1.4rem var(--serif);margin-bottom:.75rem;padding:0}
 .pay{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;border:1px solid var(--line);margin-bottom:.5rem;cursor:pointer}
 .pay:has(input:checked){border-color:var(--gold)}
 .pay input{accent-color:var(--gold)}
-.done h1{margin-bottom:1rem}
+.cart-wrap .form-group{max-width:34rem}
+.done .big{font:400 1.2rem var(--serif);color:var(--gold);margin:1.25rem 0 .25rem}
 .done p{color:var(--ink-muted);margin-bottom:.5rem}
+.done .actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.orders{list-style:none;padding:0;border-bottom:1px solid var(--line)}
+.orders li{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.orders .oid{font:400 1.25rem var(--serif)}
+.orders .what{grid-column:1/-1;color:var(--ink-muted);font-size:.92rem}
+@media(max-width:560px){.line{grid-template-columns:72px 1fr}.line img{width:72px;height:72px}.line .price{grid-column:2}}

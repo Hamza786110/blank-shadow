@@ -15,7 +15,7 @@ form.addEventListener("submit", async (e) => {
   resetBtn.textContent = "Sending...";
 
   try {
-    const res = await fetch(`${API_URL}/auth/forgot-password`, {
+    const res = await fetch(`${BS_API}/auth/forgot-password`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

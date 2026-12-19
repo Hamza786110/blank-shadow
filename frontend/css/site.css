@@ -1,14 +1,6 @@
-/* Shared by home, about and honors. Tokens, header and footer come from theme.css */
+/* Content pages (home, about, honors): section rhythm and page headings. Tokens, header, footer, buttons come from theme.css */
 section[id]{scroll-margin-top:5rem}
 h2{font-size:clamp(2.5rem,5vw,3.75rem)}
-.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
-.more{display:inline-block;color:var(--gold);font-size:.95rem;transition:filter .3s}
-.more:hover{filter:brightness(1.2)}
-.btn{display:inline-block;background:var(--gold);color:#17120a;border:1px solid var(--gold);padding:.95rem 2rem;
-  font:400 .95rem var(--sans);letter-spacing:.08em;transition:filter .3s,border-color .3s}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--gold)}
 .block{padding:clamp(4rem,9vw,7rem) var(--pad) 0}
 .sub{color:var(--ink-muted);margin-top:.75rem}
 .page-head{padding:clamp(3.5rem,8vw,6rem) var(--pad) 0;max-width:60rem}

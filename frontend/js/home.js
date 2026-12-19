@@ -1,10 +1,7 @@
-// Home page: rotating hero, selected works, reveal-on-scroll.
-const HERO_MS = 5000;                                   // time each hero painting stays on screen
-const PICKS = ["karbala-iv", "watercolour-04", "karbala-ii"];   // slugs shown under "Selected works"
+// Home page: "Hello" front section, Big 4 (Karbala series), honors, rotating community words, reveal-on-scroll.
+const QUOTE_MS = 6000;                                        // time each community quote stays on screen
 const rupees = n => n > 0 ? "₹" + n.toLocaleString("en-IN") : "Price to be added";
-
-document.getElementById("contact-mail").href = `mailto:${CONTACT_EMAIL}`;   // CONTACT_EMAIL lives in layout.js
-document.getElementById("contact-mail").textContent = CONTACT_EMAIL;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
@@ -13,74 +10,50 @@ const observeReveals = () => document.querySelectorAll(".reveal:not(.in)").forEa
 document.querySelectorAll(".block").forEach(el => el.classList.add("reveal"));
 observeReveals();
 
-function initHero(list){
-  const slides = list.filter(p => p.category === "Karbala").slice(0, 4);
-  if (!slides.length) return;
-  const art = document.getElementById("hero-art"), stage = document.getElementById("stage");
-  const dots = document.getElementById("dots"), cap = document.getElementById("caption");
-  const n = slides.length, half = Math.floor(n / 2);
-  art.style.setProperty("--hero-ms", HERO_MS + "ms");
-
-  stage.innerHTML = slides.map(p =>
-    `<img class="slide" src="${encodeURI(p.image)}" alt="${p.title}, ${p.medium}" width="${p.width}" height="${p.height}" draggable="false">`).join("")
-    + (n > 1 ? `<button type="button" class="arrow prev" aria-label="Previous painting">‹</button>
-                <button type="button" class="arrow next" aria-label="Next painting">›</button>` : "");
-  dots.innerHTML = n > 1 ? slides.map((p, k) => `<button type="button" data-i="${k}" aria-label="Show ${p.title}"></button>`).join("") : "";
-  const imgs = stage.querySelectorAll(".slide"), btns = dots.querySelectorAll("button");
-
-  // Slides sit side by side. Each one's position is its distance from the current one, so the
-  // gallery keeps turning the same way, also when it wraps from the last painting to the first.
-  let i = 0; const last = [];
-  function go(next){
-    i = (next + n) % n;
-    imgs.forEach((im, k) => {
-      const o = ((k - i + n + half) % n) - half;           // -half .. n-half-1
-      const jump = last[k] !== undefined && Math.abs(o - last[k]) > 1;   // off-screen to off-screen: no animation
-      im.style.transition = jump ? "none" : "";
-      im.style.transform = `translateX(${o * 100}%)`;
-      im.setAttribute("aria-hidden", o !== 0);
-      last[k] = o;
-    });
-    // removing and re-adding aria-current restarts the dot's 5 second fill animation
-    btns.forEach(b => b.removeAttribute("aria-current"));
-    void dots.offsetWidth;
-    btns[i]?.setAttribute("aria-current", "true");
-    const p = slides[i];
-    cap.textContent = `${p.title} · ${p.medium}, ${p.year}`;
-    cap.href = `painting.html?slug=${encodeURIComponent(p.slug)}`;
+// "Hello," for guests, "Hello, Hamza." for logged-in visitors.
+function setGreeting(user){
+  const first = user && (user.name || "").trim().split(/\s+/)[0];
+  const el = document.getElementById("hello");
+  el.textContent = "Hello,";
+  if (first){
+    const em = document.createElement("em");
+    em.textContent = " " + first;
+    el.append(em, ".");
   }
-
-  // The timer is the CSS animation: when the active dot finishes filling, show the next painting.
-  // Hovering or focusing the gallery pauses the animation, so it also pauses this.
-  dots.addEventListener("animationend", e => { if (e.animationName === "heroFill") go(i + 1); });
-  dots.onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
-  stage.addEventListener("click", e => {
-    if (e.target.closest(".prev")) go(i - 1);
-    if (e.target.closest(".next")) go(i + 1);
-  });
-
-  // swipe on touch screens
-  let x0 = null;
-  stage.addEventListener("pointerdown", e => { x0 = e.clientX; });
-  stage.addEventListener("pointerup", e => {
-    if (x0 !== null && Math.abs(e.clientX - x0) > 40 && !e.target.closest(".arrow")) go(i + (e.clientX < x0 ? 1 : -1));
-    x0 = null;
-  });
-
-  go(0);
 }
 
-function initHonors(){
-  const top = (window.AWARDS || []).filter(a => a.featured).slice(0, 5);
-  document.getElementById("honors-list").innerHTML =
-    top.map(a => `<li><span>${a.title}</span><span class="yr">${a.year ?? ""}</span></li>`).join("");
+// Front section: set the greeting, then play the entrance once the intro film has finished
+// (or straight away when the intro is skipped). Mouse movement nudges the portrait layers.
+function initFront(){
+  const front = document.getElementById("front"), art = document.getElementById("portrait");
+  const reveal = () => front.classList.add("go");
+  const root = document.documentElement;
+  const introPlaying = root.classList.contains("bs-lock") && document.getElementById("intro");
+
+  sessionReady.then(setGreeting);                                          // fills in the name as soon as we know it
+  Promise.race([sessionReady, new Promise(r => setTimeout(() => r(null), 900))]).then(user => {
+    setGreeting(user);
+    if (!introPlaying) return reveal();
+    document.addEventListener("intro:done", reveal, {once: true});
+    setTimeout(reveal, 15000);                                             // safety net: never leave the page blank
+  });
+
+  if (!reduceMotion && matchMedia("(hover: hover)").matches){
+    front.addEventListener("pointermove", e => {
+      const r = front.getBoundingClientRect();
+      art.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      art.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    front.addEventListener("pointerleave", () => { art.style.setProperty("--mx", 0); art.style.setProperty("--my", 0); });
+  }
 }
 
-function initPicks(list){
-  const items = PICKS.map(s => list.find(p => p.slug === s)).filter(Boolean);
-  document.getElementById("picks").innerHTML = items.map(p => {
+// Big 4: the Karbala series only, two per row on tablets
+function initBig4(list){
+  const items = list.filter(p => p.category === "Karbala").slice(0, 4);
+  const card = p => {
     const sold = p.status === "sold";
-    return `<a class="pick reveal" href="painting.html?slug=${encodeURIComponent(p.slug)}">
+    return `<a class="pick" style="--g:${(p.width / p.height).toFixed(3)}" href="painting.html?slug=${encodeURIComponent(p.slug)}">
       <div class="frame" style="--ratio:${p.width}/${p.height}">
         <img src="${encodeURI(p.image)}" alt="${p.title}, ${p.medium}" width="${p.width}" height="${p.height}" loading="lazy">
       </div>
@@ -90,13 +63,47 @@ function initPicks(list){
         <span><span class="price ${sold ? "sold" : ""}">${rupees(p.price)}</span> <span class="status">${sold ? "Sold" : "Available"}</span></span>
       </div>
     </a>`;
-  }).join("");
-  observeReveals();
+  };
+  const rows = [];
+  for (let i = 0; i < items.length; i += 2) rows.push(`<div class="row">${items.slice(i, i + 2).map(card).join("")}</div>`);
+  document.getElementById("picks").innerHTML = rows.join("");
 }
 
+function initHonors(){
+  const top = (window.AWARDS || []).filter(a => a.featured).slice(0, 5);
+  document.getElementById("honors-list").innerHTML =
+    top.map(a => `<li><span>${a.title}</span><span class="yr">${a.year ?? ""}</span></li>`).join("");
+}
+
+// Words from the community: crossfades to the next quote every QUOTE_MS. Pauses on hover/focus; no auto-rotation for reduced motion.
+function initCommunity(){
+  const list = window.TESTIMONIALS || [];
+  const box = document.getElementById("community");
+  if (!list.length){ box.hidden = true; return; }
+  const slidesEl = document.getElementById("tslides"), dots = document.getElementById("tdots");
+  slidesEl.innerHTML = list.map(t => `<figure class="tslide">
+      <blockquote class="quote">${t.quote}</blockquote>
+      <figcaption><p class="who">— ${t.author}</p><p class="role">${t.role}</p></figcaption></figure>`).join("");
+  dots.innerHTML = list.length > 1
+    ? list.map((_, k) => `<button type="button" data-i="${k}" aria-label="Show quote ${k + 1} of ${list.length}"></button>`).join("") : "";
+  const slides = slidesEl.querySelectorAll(".tslide"), btns = dots.querySelectorAll("button");
+  let i = 0, timer = null;
+
+  function show(next){
+    i = (next + list.length) % list.length;
+    slides.forEach((s, k) => { s.classList.toggle("on", k === i); s.setAttribute("aria-hidden", k !== i); });
+    btns.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  }
+  const stop = () => clearInterval(timer);
+  const start = () => { stop(); if (list.length > 1 && !reduceMotion) timer = setInterval(() => show(i + 1), QUOTE_MS); };
+
+  dots.onclick = e => { const b = e.target.closest("button"); if (b){ show(+b.dataset.i); start(); } };
+  box.addEventListener("mouseenter", stop);  box.addEventListener("mouseleave", start);
+  box.addEventListener("focusin", stop);     box.addEventListener("focusout", start);
+  show(0); start();
+}
+
+initFront();
 initHonors();
-(async () => {
-  const list = await loadPaintings();
-  initHero(list);
-  initPicks(list);
-})();
+initCommunity();
+loadPaintings().then(initBig4);

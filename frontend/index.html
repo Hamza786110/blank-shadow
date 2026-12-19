@@ -7,14 +7,16 @@
   <meta name="description" content="Original acrylic and watercolour paintings by AminAhmad Nathwala, Kanodar, North Gujarat. Each work is one of a kind.">
   <link rel="icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
 
-  <!-- INTRO: plays on every load; skipped only for visitors who asked their device to reduce motion -->
+  <!-- INTRO flag: plays on every normal load. It is skipped for visitors who asked their device to reduce motion,
+       and for deep links such as index.html#contact (someone who clicked "Contact Us" wants the form, not the film). -->
   <script>
     (function(){
       var d=document.documentElement;
       var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
       var force=/introdebug/.test(location.search);   /* add ?introdebug to the address to test */
+      var deep=location.hash.length>1||/[?&]enquire=/.test(location.search);
       if(reduce&&!force)console.info('[intro] skipped because this device has "reduce motion" turned on. Add ?introdebug to the address to force it.');
-      d.className+=(reduce&&!force)?' bs-skip':' bs-lock';
+      d.className+=((reduce||deep)&&!force)?' bs-skip':' bs-lock';
     })();
   </script>
   <noscript><style>#intro{display:none!important}</style></noscript>
@@ -25,84 +27,7 @@
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/home.css">
-
-  <!-- INTRO styles (all scoped to #intro so they cannot affect the rest of the site) -->
-  <style>
-    html.bs-lock,html.bs-lock body{overflow:hidden}
-    html.bs-skip #intro{display:none}
-    /* soft smoky backdrop: the video's edges fade into this, so no hard frame lines show on wide screens */
-    #intro{position:fixed;inset:0;z-index:99999;overflow:hidden;cursor:pointer;
-      background:radial-gradient(ellipse 85% 65% at 50% 48%,#18181a 0%,#0a0a0b 55%,#000 100%);
-      clip-path:circle(150% at 50% 46%);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
-    #intro *{box-sizing:border-box}
-    #intro.bs-open{clip-path:circle(0% at 50% 46%)}
-
-    /* LANDSCAPE FIX: the source video is a portrait frame (480x854) with a lighter grey smoky background,
-       which is what made the intro look like a tall strip on wide screens.
-       1) filter crushes the grey smoke to pure black, so only the bright glass logo is left
-       2) mix-blend-mode:screen makes the remaining black transparent against the page backdrop
-       3) a soft oval mask removes any leftover rectangle edge
-       4) the page backdrop is a wide oval glow, so the whole scene reads as landscape
-       Tweak: if a faint band remains, lower brightness (.8 -> .7) or raise contrast (1.8 -> 2.2);
-       if the glass looks too dark, do the opposite. */
-    #intro .bs-video{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:480/854;
-      transform:translateX(-50%);object-fit:cover;background:transparent;opacity:0;transition:opacity 1.2s ease;
-      filter:brightness(.8) contrast(1.8);
-      mix-blend-mode:screen;
-      -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
-              mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
-      will-change:transform,opacity;
-      animation:bs-push 11s cubic-bezier(.25,.1,.25,1) forwards}
-    #intro .bs-video.on{opacity:1}
-    /* slow push-in: the logo grows a little over the intro, which also makes it larger on wide screens */
-    @keyframes bs-push{from{transform:translateX(-50%) scale(1.04)}to{transform:translateX(-50%) scale(1.14)}}
-    @keyframes bs-push-m{from{transform:scale(1)}to{transform:scale(1.05)}}
-    /* tall, narrow screens (phones): fill the screen, nothing to feather */
-    @media (max-aspect-ratio:480/854){
-      #intro .bs-video{left:0;width:100%;aspect-ratio:auto;transform:none;
-        -webkit-mask-image:none;mask-image:none;mix-blend-mode:normal;animation-name:bs-push-m}
-    }
-
-    /* gold beam: a lead-in while the video loads */
-    #intro .bs-beam{position:absolute;left:50%;top:0;width:2px;height:46%;margin-left:-1px;transform-origin:top;transform:scaleY(0);
-      background:linear-gradient(transparent,#f0d27a);box-shadow:0 0 14px 2px rgba(240,210,122,.6);
-      animation:bs-drop .9s cubic-bezier(.5,0,.2,1) .2s forwards,bs-fade .6s ease 1.5s forwards}
-    @keyframes bs-drop{to{transform:scaleY(1)}}
-    @keyframes bs-fade{to{opacity:0}}
-
-    /* warm gold glow around the logo: strength follows --k (0 to 1), set from the script as the logo turns gold.
-       Change the .4 to make it stronger or softer. */
-    #intro::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;
-      background:radial-gradient(ellipse 30% 46% at 50% 45%,rgba(240,210,122,.55) 0%,rgba(217,172,58,.18) 45%,transparent 72%);
-      opacity:calc(var(--k,0) * .4)}
-    #intro.bs-open::after{opacity:0;transition:opacity .4s ease}
-
-    /* gold dust that rises once the logo turns gold */
-    #intro #bs-embers{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
-
-    /* tagline under the logo: diamond ornament + artist name */
-    #intro .bs-title{position:absolute;left:0;right:0;bottom:max(2.4vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;
-      align-items:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;opacity:0;transition:opacity 1.2s ease;z-index:2}
-    #intro .bs-title.bs-show{opacity:1}
-    #intro .bs-orn{display:flex;align-items:center;gap:.9rem}
-    #intro .bs-orn i{display:block;height:1px;width:clamp(50px,13vw,130px);transform:scaleX(0);transition:transform 1.3s cubic-bezier(.3,.7,.2,1) .3s}
-    #intro .bs-orn i:first-child{transform-origin:right;background:linear-gradient(90deg,transparent,#d9ac3a)}
-    #intro .bs-orn i:last-child{transform-origin:left;background:linear-gradient(90deg,#d9ac3a,transparent)}
-    #intro .bs-orn b{display:block;width:8px;height:8px;background:#f0d27a;box-shadow:0 0 12px rgba(240,210,122,.8);
-      transform:rotate(-180deg) scale(0);transition:transform 1.1s cubic-bezier(.3,.9,.3,1.2)}
-    #intro .bs-title.bs-show .bs-orn i{transform:scaleX(1)}
-    #intro .bs-title.bs-show .bs-orn b{transform:rotate(45deg) scale(1)}
-    #intro .bs-sub{margin-top:.7rem;padding-left:.22em;font-style:italic;font-weight:400;letter-spacing:.22em;color:#cfd3d6;
-      font-size:clamp(.95rem,2vw,1.2rem);text-shadow:0 1px 8px #000}
-
-    #intro .bs-ctl{position:absolute;top:1.2rem;color:#cfd3d6;font:italic 400 1.05rem "Cormorant Garamond",Georgia,serif;
-      opacity:.7;background:none;border:0;cursor:pointer;padding:.5rem;text-shadow:0 0 6px #000}
-    #intro .bs-ctl{z-index:2;transition:opacity .25s ease}
-    #intro .bs-ctl:hover{opacity:1}
-    #intro .bs-ctl:focus-visible{outline:2px solid #d9ac3a;outline-offset:3px}
-    #intro #bs-snd{left:1.2rem}#intro #bs-skip{right:1.2rem}
-    #intro.bs-open .bs-title,#intro.bs-open .bs-ctl{opacity:0;transition:opacity .4s ease}
-  </style>
+  <link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
 
@@ -122,164 +47,106 @@
   <div id="site-header"></div>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Original paintings · Kanodar, North Gujarat</p>
-        <h1>Blank<br>Shadow</h1>
-        <p class="lede">The studio of AminAhmad Nathwala. Acrylic and watercolour works, each one of a kind, available to collect.</p>
-        <div class="actions">
-          <a class="btn" href="gallery.html">Enter the gallery</a>
-          <a class="btn ghost" href="about.html">About the artist</a>
+    <!-- 1. FRONT: "Hello" + the artist, with the animated portrait.
+         Logged-in visitors read "Hello, <first name>." (home.js fills that in). -->
+    <section class="front" id="front">
+      <div class="front-copy">
+        <p class="eyebrow rise" style="--i:0">The artist · Kanodar, North Gujarat</p>
+        <h1 class="greet">
+          <span class="hello rise" style="--i:1" id="hello">Hello,</span>
+          <span class="iam rise" style="--i:2">I’m <b>AminAhmad Nathwala</b>.</span>
+        </h1>
+        <p class="lede rise" style="--i:3">A painter working from a studio in Kanodar, with a BFA and a Diploma in Fine Arts. My work explores spiritual resonance through transparent watercolour and a bold acrylic palette. Every painting here is one of a kind, and available to collect.</p>
+        <div class="actions rise" style="--i:4">
+          <a class="btn" href="gallery.html">Browse the gallery</a>
+          <a class="btn ghost" href="about.html">Read the full story</a>
         </div>
       </div>
-      <div class="hero-art" id="hero-art">
-        <div class="stage" id="stage"></div>
-        <div class="hero-foot">
-          <a class="caption" id="caption" href="gallery.html"></a>
-          <div class="dots" id="dots"></div>
-        </div>
+      <div class="front-art" id="portrait">
+        <div class="glow"></div>
+        <div class="ring"></div>
+        <div class="arch"><div class="shift">
+          <img class="photo" src="images/amin1.jpeg" alt="Portrait of AminAhmad Nathwala" width="1868" height="4000" fetchpriority="high">
+        </div></div>
+        <i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i class="mote m5"></i>
       </div>
     </section>
+    <noscript><style>.front .rise{opacity:1!important}.front .arch{clip-path:none!important}.front .photo{transform:none!important;filter:none!important}.front .ring{opacity:.7!important}</style></noscript>
 
-    <!-- SELECTED WORKS -->
-    <section class="block" id="selected">
+    <!-- 2. BIG 4: the Karbala series (home.js fills this from the paintings list) -->
+    <section class="block" id="big4">
       <div class="block-head">
-        <h2>Selected works</h2>
+        <div><p class="eyebrow">The Karbala series</p><h2>Big 4</h2></div>
         <a class="more" href="gallery.html">View the full gallery →</a>
       </div>
-      <div class="picks" id="picks"></div>
+      <div class="big4" id="picks"></div>
     </section>
 
-    <!-- HONORS -->
+    <!-- 3. HONORS -->
     <section class="block" id="honors">
       <h2>Honors &amp; certifications</h2>
-      <p class="sub">A selection of recognitions. The complete list is on the About page.</p>
+      <p class="sub">A selection of recognitions. The complete list is on the Honors page.</p>
       <ul class="honors" id="honors-list"></ul>
       <a class="more" href="honors.html">View complete certifications &amp; awards →</a>
     </section>
 
-    <!-- ARTIST -->
-    <section class="block artist" id="artist">
-      <div class="portrait">
-        <img src="images/amin1.jpeg" alt="Portrait of AminAhmad Nathwala" loading="lazy">
-      </div>
-      <div>
-        <p class="eyebrow">The artist</p>
-        <h2>AminAhmad Nathwala</h2>
-        <p class="bio">Working from a studio in Kanodar, North Gujarat, with a BFA and a Diploma in Fine Arts. His work explores spiritual resonance through transparent watercolour and a bold acrylic palette.</p>
-        <a class="more" href="about.html">Read the full story →</a>
-      </div>
+    <!-- 4. WORDS FROM THE COMMUNITY (rotates by itself; the quotes live in js/testimonials-data.js) -->
+    <section class="block community" id="community" aria-label="Words from the community">
+      <p class="eyebrow">Words from the community</p>
+      <div class="tslides" id="tslides" aria-live="off"></div>
+      <div class="tdots" id="tdots"></div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="block" id="contact">
-      <h2>Commissions and enquiries</h2>
-      <p class="sub">Interested in a work, or a private commission? Write to the studio.</p>
-      <a class="btn" id="contact-mail" href="#">Email the studio</a>
+    <!-- 5. ENQUIRY (posts to Formspree, same endpoint as the original site) -->
+    <section class="block enquiry" id="contact">
+      <div class="enquiry-inner">
+        <p class="eyebrow">Acquire a work</p>
+        <h2>Begin the <em>Conversation</em></h2>
+        <p class="enquiry-intro">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
+
+        <form class="enquiry-form" id="enquiry-form" action="https://formspree.io/f/mnjojgqa" method="POST">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="first_name">First Name</label><input class="form-input" id="first_name" type="text" name="first_name" placeholder="Your first name" autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="last_name">Last Name</label><input class="form-input" id="last_name" type="text" name="last_name" placeholder="Your last name" autocomplete="family-name" required></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="email">Email Address</label><input class="form-input" id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required></div>
+          <div class="form-group">
+            <label class="form-label" for="enquiry_type">Nature of Enquiry</label>
+            <select class="form-input" id="enquiry_type" name="enquiry_type">
+              <option value="">Select a category</option>
+              <option>Purchase an Existing Work</option>
+              <option>Commission a New Work</option>
+              <option>Portrait Commission</option>
+              <option>Mural / Installation Project</option>
+              <option>Exhibition / Collaboration</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="message">Your Message</label><textarea class="form-input" id="message" name="message" placeholder="Share which work has caught your eye, or describe the vision you carry..." required></textarea></div>
+          <input type="hidden" name="_subject" value="New enquiry from the Blank Shadow website">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit" id="enquiry-btn">Send Enquiry</button>
+          <p class="form-note" id="enquiry-note" role="status"></p>
+        </form>
+
+        <dl class="direct">
+          <div><dt>Email</dt><dd><a id="contact-mail" href="#"></a></dd></div>
+          <div><dt>Phone</dt><dd><a id="contact-tel" href="#"></a></dd></div>
+          <div><dt>Studio</dt><dd>Kanodar, Palanpur<br>North Gujarat, India</dd></div>
+        </dl>
+      </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
   <script src="js/paintings-data.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/layout.js"></script>
   <script src="js/honors-data.js"></script>
+  <script src="js/testimonials-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
   <script src="js/home.js"></script>
-
-  <!-- INTRO script -->
-  <script>
-  (function(){
-    var intro=document.getElementById('intro');
-    if(!intro)return;
-    var root=document.documentElement;
-    if(root.classList.contains('bs-skip')){intro.remove();return;}
-
-    /* moments in the video (seconds) - tweak freely */
-    var T_TITLE=6.8;    /* artist name + ornament appear */
-    var T_OUT=8.8;      /* intro closes (the video itself is ~10s) */
-
-    /* if the browser restores this page from its back/forward cache, reload so the intro plays again */
-    window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});
-
-    var v=document.getElementById('bs-video'),title=document.getElementById('bs-title');
-    var finished=false,opened=false,started=false;
-
-    function finish(){
-      if(finished)return;finished=true;
-      try{v.pause();}catch(e){}
-      intro.remove();root.classList.remove('bs-lock');
-      document.removeEventListener('keydown',onKey);
-      document.dispatchEvent(new Event('intro:done'));
-    }
-    function open(){
-      if(opened)return;opened=true;
-      intro.classList.add('bs-open');setTimeout(finish,1600);
-    }
-    function onKey(e){if(e.key==='Escape'||e.key==='Enter')open();}
-    intro.addEventListener('click',open);
-    document.addEventListener('keydown',onKey);
-    document.getElementById('bs-skip').onclick=function(e){e.stopPropagation();open();};
-    var snd=document.getElementById('bs-snd');
-    snd.onclick=function(e){e.stopPropagation();v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off';};
-
-    /* rising gold dust */
-    var W,H;
-    var cv=document.getElementById('bs-embers'),ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
-    function sizeCanvas(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-    sizeCanvas();
-    window.addEventListener('resize',sizeCanvas);   /* keeps the dust correct if the window is resized or rotated */
-    var E=[],n=W<600?35:60;
-    for(var i=0;i<n;i++)E.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.6,v:.15+Math.random()*.45,p:Math.random()*6.28,s:.5+Math.random()*1.5});
-
-    function begin(){
-      if(started)return;started=true;
-      v.classList.add('on');
-      (function loop(){
-        if(finished)return;
-        var t=v.currentTime;
-        if(t>=T_TITLE)title.classList.add('bs-show');
-        if(t>=T_OUT)open();
-        var k=Math.min(Math.max((t-5)/2,0),1);          /* dust fades in as the logo turns gold */
-        intro.style.setProperty('--k',k);               /* the gold glow follows the same value */
-        ctx.clearRect(0,0,W,H);
-        if(k>0)for(var i=0;i<E.length;i++){
-          var e=E[i];e.y-=e.v;e.x+=Math.sin(t*e.s+e.p)*.25;
-          if(e.y<-5){e.y=H+5;e.x=Math.random()*W;}
-          ctx.globalAlpha=k*.8*(.35+.65*Math.abs(Math.sin(t*e.s+e.p)));
-          ctx.fillStyle=i%5?'#d9ac3a':'#f0d27a';
-          ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.283);ctx.fill();
-        }
-        requestAnimationFrame(loop);
-      })();
-    }
-    v.addEventListener('playing',begin);
-    v.addEventListener('ended',open);
-    var debug=/introdebug/.test(location.search),waitingTap=false;
-    function note(msg){
-      console.warn('[intro] '+msg);
-      if(!debug)return false;
-      var d=document.createElement('div');
-      d.style.cssText='position:absolute;left:5%;right:5%;top:42%;color:#f0d27a;font:16px/1.5 system-ui,sans-serif;text-align:center;z-index:5';
-      d.textContent='Intro debug: '+msg;intro.appendChild(d);return true;
-    }
-    /* video missing or unreadable: show the site (or, in debug mode, say why) */
-    v.addEventListener('error',function(){
-      if(!note('the video could not be loaded from "'+v.getAttribute('src')+'". Check the file is uploaded with exactly that name and folder.'))finish();
-    });
-    /* autoplay blocked by the browser: ask for one tap instead of skipping the intro */
-    var p=v.play();
-    if(p&&p.catch)p.catch(function(){
-      note('the browser blocked autoplay, so a tap is needed.');
-      waitingTap=true;
-      var b=document.createElement('button');
-      b.type='button';b.textContent='Tap to enter';
-      b.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:.9rem 2.2rem;background:transparent;color:#f0d27a;border:1px solid #d9ac3a;border-radius:999px;font:italic 400 1.3rem "Cormorant Garamond",Georgia,serif;cursor:pointer;z-index:5';
-      b.onclick=function(e){e.stopPropagation();b.remove();waitingTap=false;v.play().catch(finish);};
-      intro.appendChild(b);
-    });
-    setTimeout(function(){if(!started&&!waitingTap&&!debug)finish();},20000);   /* safety net for very slow connections */
-  })();
-  </script>
+  <script src="js/enquiry.js"></script>
+  <script src="js/intro.js"></script>
 </body>
 </html>

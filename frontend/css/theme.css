@@ -1,7 +1,7 @@
-/* Blank-Shadow design tokens + shared layout. Dark only. */
+/* Blank Shadow: design tokens + everything shared by every page (header, footer, buttons, forms, dialog, toast). Dark only. */
 :root{
   --bg:#0c0b0a; --bg-raised:#141210; --ink:#efe8da; --ink-muted:#a39a88;
-  --gold:#c5a059; --line:rgba(239,232,218,.14);
+  --gold:#c5a059; --gold-light:#e0c27f; --line:rgba(239,232,218,.14); --line-gold:rgba(197,160,89,.28);
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
   --pad:clamp(1.25rem,4vw,3.5rem); color-scheme:dark;
 }
@@ -12,18 +12,18 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+[hidden]{display:none!important}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
   padding:1rem var(--pad);background:rgba(12,11,10,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.brand{font:400 1.5rem var(--serif);letter-spacing:.04em}
+.brand{font:400 1.5rem var(--serif);letter-spacing:.04em;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:1.75rem;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
-.nav a{color:var(--ink-muted);padding:.25rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.nav a{color:var(--ink-muted);padding:.25rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--ink);border-color:var(--gold)}
-.nav [hidden]{display:none}
 .cart-count{color:var(--gold);margin-left:.35rem}
-.menu-btn{display:none;background:none;border:0;color:var(--ink);font:inherit;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
-@media(max-width:900px){
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font:inherit;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;cursor:pointer}
+@media(max-width:1120px){      /* seven links need room: switch to the menu button a little earlier */
   .menu-btn{display:block}
   .nav{position:absolute;inset:100% 0 auto 0;flex-direction:column;align-items:flex-start;gap:1.25rem;
     padding:1.5rem var(--pad);background:var(--bg);border-bottom:1px solid var(--line);display:none}
@@ -34,7 +34,51 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
 .site-footer{margin-top:6rem;padding:3rem var(--pad);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between;color:var(--ink-muted);font-size:.9rem}
 .site-footer a:hover{color:var(--gold)}
 
-/* reveal (used once per image as it enters view) */
+/* shared bits */
+.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.more{display:inline-block;color:var(--gold);font-size:.95rem;transition:filter .3s}
+.more:hover{filter:brightness(1.2)}
+.btn{display:inline-block;background:var(--gold);color:#17120a;border:1px solid var(--gold);padding:.95rem 2rem;cursor:pointer;
+  font:400 .95rem var(--sans);letter-spacing:.08em;transition:filter .3s,border-color .3s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);filter:none}
+.btn[disabled]{background:transparent;color:var(--ink-muted);border:1px solid var(--line);cursor:not-allowed;filter:none}
+
+/* price, availability, empty state (gallery, home, painting, cart) */
+.price{color:var(--gold)}
+.sold{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.status{font-size:.8rem;letter-spacing:.12em}
+.empty{padding:3rem var(--pad);color:var(--ink-muted)}
+
+/* form controls (enquiry form, checkout) */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.15rem}
+.form-label{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.form-input{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line-gold);border-radius:0;color:var(--ink);
+  padding:.9rem 1.1rem;font:300 .95rem var(--sans);outline:none;transition:border-color .3s,background .3s}
+.form-input::placeholder{color:rgba(163,154,136,.7)}
+.form-input:focus{border-color:rgba(197,160,89,.7);background:rgba(197,160,89,.05)}
+select.form-input{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23c5a059' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 1.1rem center;padding-right:2.6rem}
+select.form-input option{background:var(--bg-raised);color:var(--ink)}
+textarea.form-input{resize:vertical;min-height:9rem}
+
+/* dialog */
+dialog{background:var(--bg-raised);color:var(--ink);border:1px solid var(--line);padding:2rem;max-width:28rem;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:1.8rem;margin-bottom:.75rem}
+dialog p{color:var(--ink-muted)}
+dialog .row{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:1.75rem;translate:-50% 1rem;z-index:50;background:var(--bg-raised);color:var(--ink);
+  border:1px solid var(--gold);padding:.8rem 1.4rem;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s}
+#toast.show{opacity:1;translate:-50% 0}
+
+/* reveal (once per element as it enters view) */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}#toast{transition:none}}

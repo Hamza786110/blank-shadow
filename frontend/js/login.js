@@ -40,7 +40,7 @@ async function signIn(email, password) {
     location.href = next;
     return;
   }
-  showUser(user);
+  location.href = "index.html";   // home greets them: "Hello, <first name>."
 }
 
 // Disables the button while the request runs, so users can't double-submit

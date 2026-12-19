@@ -17,7 +17,3 @@
 .work:hover img{transform:scale(1.04)}
 .work h2{font-size:1.6rem;margin-top:.9rem}
 .work .meta{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-muted);font-size:.9rem}
-.price{color:var(--gold)}
-.sold{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.status{font-size:.8rem;letter-spacing:.12em}
-.empty{padding:3rem var(--pad);color:var(--ink-muted)}
