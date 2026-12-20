@@ -43,3 +43,17 @@ legend{font:400 1.4rem var(--serif);margin-bottom:.75rem;padding:0}
 .orders .oid{font:400 1.25rem var(--serif)}
 .orders .what{grid-column:1/-1;color:var(--ink-muted);font-size:.92rem}
 @media(max-width:560px){.line{grid-template-columns:72px 1fr}.line img{width:72px;height:72px}.line .price{grid-column:2}}
+/* messages under forms on the cart page */
+.form-note{min-height:1.6em;margin-top:1rem;font-size:.95rem;color:var(--ink-muted)}
+.form-note.err{color:#d98a7a}
+
+/* cancelling an order */
+.btn.small{padding:.55rem 1.1rem;font-size:.85rem}
+.orders .act{grid-column:1/-1;display:flex;align-items:center;gap:.75rem 1.25rem;flex-wrap:wrap;margin-top:.5rem}
+.hint{color:var(--ink-muted);font-size:.85rem}
+#cancel-dialog{max-width:36rem;width:calc(100% - 2rem);max-height:90vh;overflow:auto}
+.odetails{margin:1.25rem 0 0}
+.odetails div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.odetails dt{color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding-top:.25rem}
+.odetails dd{margin:0;color:var(--ink);font-size:.95rem;overflow-wrap:anywhere}
+@media(max-width:520px){.odetails div{grid-template-columns:1fr;gap:.1rem}}
