@@ -3,7 +3,7 @@ import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
 from pwdlib import PasswordHash
-from config import settings
+from backend.config import settings
 
 password_hash = PasswordHash.recommended()  # Argon2
 

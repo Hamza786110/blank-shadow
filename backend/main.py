@@ -2,10 +2,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from controller import auth_controller, order_controller
-from db import database
+from backend.controller import auth_controller, order_controller
+from backend.db import database
 from fastapi.middleware.cors import CORSMiddleware
-from config import settings
+from backend.config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

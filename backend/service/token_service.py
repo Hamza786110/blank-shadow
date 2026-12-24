@@ -2,9 +2,9 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 
-from auth.security import generate_refresh_token, hash_refresh_token
-from config import settings
-from db.database import get_db 
+from backend.auth.security import generate_refresh_token, hash_refresh_token
+from backend.config import settings
+from backend.db.database import get_db 
 
 async def issue_refresh_token(user_id: str) -> str:
     raw = generate_refresh_token()

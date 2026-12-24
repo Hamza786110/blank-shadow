@@ -1,6 +1,6 @@
 # mongodb connection manager, it tells our application where the database is and how to connect to it
 from motor.motor_asyncio import AsyncIOMotorClient # mongodb client for async operations
-from config import settings # import settings from config.py to access environment variables
+from backend.config import settings # import settings from config.py to access environment variables
 
 client: AsyncIOMotorClient | None = None # client variable to hold the mongodb client instance, initialized as None
 

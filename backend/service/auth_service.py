@@ -3,10 +3,10 @@ from bson.errors import InvalidId
 from fastapi import HTTPException
 from pymongo.errors import DuplicateKeyError
 from datetime import datetime,timezone
-from auth.security import DUMMY_HASH, hash_password, verify_password
-from db.database import get_db
-from schemas.user import UserCreate
-from config import settings
+from backend.auth.security import DUMMY_HASH, hash_password, verify_password
+from backend.db.database import get_db
+from backend.schemas.user import UserCreate
+from backend.config import settings
 
 
 def to_public(user: dict) -> dict:

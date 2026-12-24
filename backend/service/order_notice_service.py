@@ -1,8 +1,8 @@
 import re
 from datetime import datetime, timedelta, timezone
 
-from config import settings
-from schemas.orders import OrderNotice
+from backend.config import settings
+from backend.schemas.orders import OrderNotice
 
 IST = timezone(timedelta(hours=5, minutes=30))
 

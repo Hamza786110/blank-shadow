@@ -5,12 +5,12 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.concurrency import run_in_threadpool
 
-from auth.dependencies import get_admin_user, get_current_user
-from config import settings
-from db.database import get_db
-from schemas.orders import OrderNotice
-from service.email_service import send_email
-from service.order_notice_service import build_notice
+from backend.auth.dependencies import get_admin_user, get_current_user
+from backend.config import settings
+from backend.db.database import get_db
+from backend.schemas.orders import OrderNotice
+from backend.service.email_service import send_email
+from backend.service.order_notice_service import build_notice
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/orders", tags=["orders"])

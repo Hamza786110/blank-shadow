@@ -3,13 +3,13 @@ from fastapi import APIRouter, Depends
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi import Cookie, Response
-from auth.dependencies import get_current_user
-from auth.security import create_access_token
-from schemas.user import PasswordChange, TokenResponse, UserCreate, UserPublic,ForgotPasswordRequest, ResetPasswordRequest
-from service import auth_service , password_reset_service
-from service.email_service import send_reset_email
-from config import settings
-from service import token_service
+from backend.auth.dependencies import get_current_user
+from backend.auth.security import create_access_token
+from backend.schemas.user import PasswordChange, TokenResponse, UserCreate, UserPublic,ForgotPasswordRequest, ResetPasswordRequest
+from backend.service import auth_service , password_reset_service
+from backend.service.email_service import send_reset_email
+from backend.config import settings
+from backend.service import token_service
 from fastapi import HTTPException
 
 logger = logging.getLogger(__name__)

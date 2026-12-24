@@ -2,9 +2,9 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import HTTPException
 
-from auth.security import generate_token, hash_password, hash_token
-from config import settings
-from db.database import get_db
+from backend.auth.security import generate_token, hash_password, hash_token
+from backend.config import settings
+from backend.db.database import get_db
 
 RESET_COOLDOWN_SECONDS = 60
 
