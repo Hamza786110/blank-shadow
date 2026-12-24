@@ -19,6 +19,8 @@ def get_db():
 
 async def create_indexes() -> None:
     await get_db().users.create_index("email", unique=True)
+    await get_db().orders.create_index("order_id", unique=True)
+    await get_db().orders.create_index([("placed_at", -1)])
     await get_db().password_reset_tokens.create_index("token_hash", unique=True)
     await get_db().password_reset_tokens.create_index("expires_at", expireAfterSeconds=0)
     col = get_db().refresh_tokens  # adapt: however you reach your database

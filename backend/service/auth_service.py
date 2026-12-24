@@ -6,14 +6,16 @@ from datetime import datetime,timezone
 from auth.security import DUMMY_HASH, hash_password, verify_password
 from db.database import get_db
 from schemas.user import UserCreate
+from config import settings
 
 
 def to_public(user: dict) -> dict:
+    is_admin = user.get("email", "").lower() == settings.admin_email.lower()
     return {
         "id": str(user["_id"]),
         "name": user["name"],
         "email": user["email"],
-        "role": user["role"],
+        "role": "admin" if is_admin else user["role"],
         "created_at": user["created_at"],
     }
 

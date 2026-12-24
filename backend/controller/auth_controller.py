@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends,BackgroundTasks
+import logging
+from fastapi import APIRouter, Depends
+from fastapi.concurrency import run_in_threadpool
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi import Cookie, Response
 from auth.dependencies import get_current_user
@@ -10,6 +12,7 @@ from config import settings
 from service import token_service
 from fastapi import HTTPException
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
@@ -36,14 +39,19 @@ async def update_password(
     await auth_service.change_password(user, data.old_password, data.new_password)
     return {"message": "Password updated"}
 
+
 @router.post("/forgot-password")
-async def forgot_password(data: ForgotPasswordRequest, background_tasks: BackgroundTasks):
+async def forgot_password(data: ForgotPasswordRequest):
     token = await password_reset_service.create_reset_token(data.email)
     if token:
-        background_tasks.add_task(send_reset_email, data.email, token)
+        try:
+            # Send BEFORE answering. On Vercel, work that is still running after the response is paused,
+            # so a background task could be cut off and the email would never leave.
+            await run_in_threadpool(send_reset_email, data.email, token)
+        except Exception:
+            logger.exception("Could not send the reset email")   # the user still gets the same answer below
     # same answer whether or not the email exists
     return {"message": "If that email is registered, a reset link has been sent."}
-
 
 @router.post("/reset-password")
 async def reset_password(data: ResetPasswordRequest):

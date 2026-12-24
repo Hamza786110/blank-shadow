@@ -3,6 +3,7 @@ from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 
 from auth.security import decode_access_token
+from config import settings
 from service.auth_service import get_user_by_id
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -22,4 +23,10 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
     user = await get_user_by_id(payload.get("sub"))
     if user is None:
         raise error
+    return user
+
+
+async def get_admin_user(user: dict = Depends(get_current_user)) -> dict:
+    if user.get("email", "").lower() != settings.admin_email.lower():
+        raise HTTPException(status_code=403, detail="Developer access required")
     return user

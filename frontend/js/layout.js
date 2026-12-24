@@ -22,6 +22,7 @@ function navHTML(user){
   const n = user ? getCart().length : 0;
   return NAV.map(([t, h]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")
     + (user ? `<a href="cart.html"${current("cart.html")}>Cart<span class="cart-count" id="cart-count">${n || ""}</span></a>` : "")
+    + (user?.role === "admin" ? `<a href="admin-orders.html"${current("admin-orders.html")}>Developer orders</a>` : "")
     + `<a href="index.html#contact">Contact Us</a>`
     + (user ? `<a href="#" id="logout">Log out</a>` : showLogin ? `<a href="login.html"${current("login.html")}>Log in</a>` : "");
 }

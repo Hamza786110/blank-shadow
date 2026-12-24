@@ -7,7 +7,7 @@ from config import settings
 logger = logging.getLogger(__name__)
 
 
-def send_email(to: str, subject: str, body: str) -> None:
+def send_email(to: str, subject: str, body: str, reply_to: str | None = None) -> None:
     # Dev fallback: no SMTP credentials, so print instead of sending
     if not (settings.smtp_user and settings.smtp_password and settings.email_from):
         logger.warning("SMTP not configured. Email NOT sent.")
@@ -18,6 +18,8 @@ def send_email(to: str, subject: str, body: str) -> None:
     msg["From"] = settings.email_from
     msg["To"] = to
     msg["Subject"] = subject
+    if reply_to:
+        msg["Reply-To"] = reply_to          # pressing Reply goes straight to the buyer
     msg.set_content(body)
 
     try:

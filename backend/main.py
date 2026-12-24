@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from controller import auth_controller
+from controller import auth_controller, order_controller
 from db import database
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
@@ -17,6 +17,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(auth_controller.router)
+app.include_router(auth_controller.router)
+app.include_router(order_controller.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -36,10 +38,15 @@ async def health_db():
         raise HTTPException(status_code=503, detail="Database unreachable")
 
 
-# Serve the website from this same app, so the whole project runs on ONE port (8000):
-#   http://localhost:8000/            the site (frontend/index.html)
-#   http://localhost:8000/docs        the API docs
-# This must stay the LAST thing in the file: it answers every path the API routes above did not.
+class SiteFiles(StaticFiles):
+    # Without this header a browser may keep an OLD copy of a script for hours after you edit it.
+    # "no-cache" means: always ask the server first. If the file is unchanged the answer is a tiny 304.
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 if FRONTEND_DIR.is_dir():
-    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="site")
+    app.mount("/", SiteFiles(directory=FRONTEND_DIR, html=True), name="site")

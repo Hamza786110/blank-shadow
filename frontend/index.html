@@ -1,39 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blank Shadow · Original paintings by AminAhmad Nathwala</title>
-  <meta name="description" content="Original acrylic and watercolour paintings by AminAhmad Nathwala, Kanodar, North Gujarat. Each work is one of a kind.">
+  <meta name="description"
+    content="Original acrylic and watercolour paintings by AminAhmad Nathwala, Kanodar, North Gujarat. Each work is one of a kind.">
   <link rel="icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
 
   <!-- INTRO flag: plays on every normal load. It is skipped for visitors who asked their device to reduce motion,
        and for deep links such as index.html#contact (someone who clicked "Contact Us" wants the form, not the film). -->
   <script>
-    (function(){
-      var d=document.documentElement;
-      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var force=/introdebug/.test(location.search);   /* add ?introdebug to the address to test */
-      var deep=location.hash.length>1||/[?&]enquire=/.test(location.search);
-      if(reduce&&!force)console.info('[intro] skipped because this device has "reduce motion" turned on. Add ?introdebug to the address to force it.');
-      d.className+=((reduce||deep)&&!force)?' bs-skip':' bs-lock';
+    (function () {
+      var d = document.documentElement;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var force = /introdebug/.test(location.search);   /* add ?introdebug to the address to test */
+      var deep = location.hash.length > 1 || /[?&]enquire=/.test(location.search);
+      if (reduce && !force) console.info('[intro] skipped because this device has "reduce motion" turned on. Add ?introdebug to the address to force it.');
+      d.className += ((reduce || deep) && !force) ? ' bs-skip' : ' bs-lock';
     })();
   </script>
-  <noscript><style>#intro{display:none!important}</style></noscript>
+  <noscript>
+    <style>
+      #intro {
+        display: none !important
+      }
+    </style>
+  </noscript>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/home.css">
   <link rel="stylesheet" href="css/intro.css">
 </head>
+
 <body>
 
   <!-- INTRO -->
   <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Blank Shadow">
-    <video id="bs-video" class="bs-video" src="images/blank-shadow.mp4" muted playsinline preload="auto" aria-label="Blank Shadow logo reveal"></video>
+    <video id="bs-video" class="bs-video" src="images/blank-shadow.mp4" muted playsinline preload="auto"
+      aria-label="Blank Shadow logo reveal"></video>
     <div class="bs-beam"></div>
     <canvas id="bs-embers"></canvas>
     <div class="bs-title" id="bs-title">
@@ -56,7 +68,9 @@
           <span class="hello rise" style="--i:1" id="hello">Hello,</span>
           <span class="iam rise" style="--i:2">I’m <b>AminAhmad Nathwala</b>.</span>
         </h1>
-        <p class="lede rise" style="--i:3">A painter working from a studio in Kanodar, with a BFA and a Diploma in Fine Arts. My work explores spiritual resonance through transparent watercolour and a bold acrylic palette. Every painting here is one of a kind, and available to collect.</p>
+        <p class="lede rise" style="--i:3">A painter working from a studio in Kanodar, with a BFA and a Diploma in Fine
+          Arts. My work explores spiritual resonance through transparent watercolour and a bold acrylic palette. Every
+          painting here is one of a kind, and available to collect.</p>
         <div class="actions rise" style="--i:4">
           <a class="btn" href="gallery.html">Browse the gallery</a>
           <a class="btn ghost" href="about.html">Read the full story</a>
@@ -65,18 +79,44 @@
       <div class="front-art" id="portrait">
         <div class="glow"></div>
         <div class="ring"></div>
-        <div class="arch"><div class="shift">
-          <img class="photo" src="images/amin1.jpeg" alt="Portrait of AminAhmad Nathwala" width="1868" height="4000" fetchpriority="high">
-        </div></div>
-        <i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i class="mote m5"></i>
+        <div class="arch">
+          <div class="shift">
+            <img class="photo" src="images/amin1.jpeg" alt="Portrait of AminAhmad Nathwala" width="1868" height="4000"
+              fetchpriority="high">
+          </div>
+        </div>
+        <i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i
+          class="mote m5"></i>
       </div>
     </section>
-    <noscript><style>.front .rise{opacity:1!important}.front .arch{clip-path:none!important}.front .photo{transform:none!important;filter:none!important}.front .ring{opacity:.7!important}</style></noscript>
+    <noscript>
+      <style>
+        .front .rise {
+          opacity: 1 !important
+        }
+
+        .front .arch {
+          clip-path: none !important
+        }
+
+        .front .photo {
+          transform: none !important;
+          filter: none !important
+        }
+
+        .front .ring {
+          opacity: .7 !important
+        }
+      </style>
+    </noscript>
 
     <!-- 2. BIG 4: the Karbala series (home.js fills this from the paintings list) -->
     <section class="block" id="big4">
       <div class="block-head">
-        <div><p class="eyebrow">The Karbala series</p><h2>Big 4</h2></div>
+        <div>
+          <p class="eyebrow">The Karbala series</p>
+          <h2>Big 4</h2>
+        </div>
         <a class="more" href="gallery.html">View the full gallery →</a>
       </div>
       <div class="big4" id="picks"></div>
@@ -102,14 +142,20 @@
       <div class="enquiry-inner">
         <p class="eyebrow">Acquire a work</p>
         <h2>Begin the <em>Conversation</em></h2>
-        <p class="enquiry-intro">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
+        <p class="enquiry-intro">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish
+          to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
 
-        <form class="enquiry-form" id="enquiry-form" action="https://formspree.io/f/mnjojgqa" method="POST">
+        <form class="enquiry-form" id="enquiry-form" action="https://formspree.io/f/xpprojvg" method="POST">
           <div class="form-row">
-            <div class="form-group"><label class="form-label" for="first_name">First Name</label><input class="form-input" id="first_name" type="text" name="first_name" placeholder="Your first name" autocomplete="given-name" required></div>
-            <div class="form-group"><label class="form-label" for="last_name">Last Name</label><input class="form-input" id="last_name" type="text" name="last_name" placeholder="Your last name" autocomplete="family-name" required></div>
+            <div class="form-group"><label class="form-label" for="first_name">First Name</label><input
+                class="form-input" id="first_name" type="text" name="first_name" placeholder="Your first name"
+                autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="last_name">Last Name</label><input class="form-input"
+                id="last_name" type="text" name="last_name" placeholder="Your last name" autocomplete="family-name"
+                required></div>
           </div>
-          <div class="form-group"><label class="form-label" for="email">Email Address</label><input class="form-input" id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required></div>
+          <div class="form-group"><label class="form-label" for="email">Email Address</label><input class="form-input"
+              id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required></div>
           <div class="form-group">
             <label class="form-label" for="enquiry_type">Nature of Enquiry</label>
             <select class="form-input" id="enquiry_type" name="enquiry_type">
@@ -122,7 +168,10 @@
               <option>General Enquiry</option>
             </select>
           </div>
-          <div class="form-group"><label class="form-label" for="message">Your Message</label><textarea class="form-input" id="message" name="message" placeholder="Share which work has caught your eye, or describe the vision you carry..." required></textarea></div>
+          <div class="form-group"><label class="form-label" for="message">Your Message</label><textarea
+              class="form-input" id="message" name="message"
+              placeholder="Share which work has caught your eye, or describe the vision you carry..."
+              required></textarea></div>
           <input type="hidden" name="_subject" value="New enquiry from the Blank Shadow website">
           <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="btn" type="submit" id="enquiry-btn">Send Enquiry</button>
@@ -130,9 +179,18 @@
         </form>
 
         <dl class="direct">
-          <div><dt>Email</dt><dd><a id="contact-mail" href="#"></a></dd></div>
-          <div><dt>Phone</dt><dd><a id="contact-tel" href="#"></a></dd></div>
-          <div><dt>Studio</dt><dd>Kanodar, Palanpur<br>North Gujarat, India</dd></div>
+          <div>
+            <dt>Email</dt>
+            <dd><a id="contact-mail" href="#"></a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a id="contact-tel" href="#"></a></dd>
+          </div>
+          <div>
+            <dt>Studio</dt>
+            <dd>Kanodar, Palanpur<br>North Gujarat, India</dd>
+          </div>
         </dl>
       </div>
     </section>
@@ -149,4 +207,5 @@
   <script src="js/enquiry.js"></script>
   <script src="js/intro.js"></script>
 </body>
+
 </html>

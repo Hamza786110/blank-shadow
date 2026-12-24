@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     smtp_user: str | None = None
     smtp_password: str | None = None
     email_from: str | None = None
+    studio_email: str = "blankshadow19@gmail.com"
+    admin_email: str = "blankshadow19@gmail.com"
 
 
 settings = Settings()

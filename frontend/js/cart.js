@@ -1,7 +1,3 @@
-// Cart page: cart lines -> buyer details + preferred payment option -> order request emailed to the studio -> confirmation.
-// Nothing is charged here. The studio confirms availability and then contacts the buyer to complete the payment.
-// Each order can be cancelled for 24 hours: the buyer confirms, and a cancellation request is emailed to the studio.
-// Cart, orders and the emails come from js/store.js.
 (async () => {
   const root = document.getElementById("cart");
   const rupees = n => "₹" + n.toLocaleString("en-IN");
@@ -23,7 +19,7 @@
   const all = await loadPaintings();
   const bySlug = Object.fromEntries(all.map(p => [p.slug, p]));
   // keep only paintings that still exist and are still available
-  const lines = () => getCart().map(s => bySlug[s]).filter(p => p && p.status !== "sold");
+  const lines = () => getCart().map(s => bySlug[s]).filter(p => p && p.status !== "sold" && !isHeld(p.slug));
 
   const fmtDate = (iso, time) => new Date(iso).toLocaleString("en-IN",
     time ? {day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"} : {day: "numeric", month: "short", year: "numeric"});
