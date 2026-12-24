@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     reset_token_expire_minutes: int = 30
     model_config = SettingsConfigDict(env_file=ENV_FILE)
     refresh_token_expire_days: int = 7
-    cookie_secure: bool = False        # True in production (HTTPS)
+    cookie_secure: bool = True        
     cookie_samesite: str = "lax"       # "none" in production (Vercel -> Render are different sites)
     
     smtp_host: str = "smtp.gmail.com"
