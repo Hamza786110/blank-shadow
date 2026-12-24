@@ -5,7 +5,7 @@ description = "digital art portfolio that promotes the artist's work and creates
 authors = [
     { name = "Hamza Nathwala", email = "hamza.parvezali@gmail.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
     "authlib>=1.9.10",
     "fastapi[standard]>=0.165.0",

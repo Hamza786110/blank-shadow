@@ -17,7 +17,6 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(auth_controller.router)
-app.include_router(auth_controller.router)
 app.include_router(order_controller.router)
 
 app.add_middleware(
