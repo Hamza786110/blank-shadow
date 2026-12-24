@@ -18,7 +18,7 @@
       var force = /introdebug/.test(location.search);   /* add ?introdebug to the address to test */
       var deep = location.hash.length > 1 || /[?&]enquire=/.test(location.search);
       if (reduce && !force) console.info('[intro] skipped because this device has "reduce motion" turned on. Add ?introdebug to the address to force it.');
-      d.className += ((reduce || deep) && !force) ? ' bs-skip' : ' bs-lock';
+      d.className +=(deep && force) ? ' bs-skip' : ' bs-lock';
     })();
   </script>
   <noscript>
