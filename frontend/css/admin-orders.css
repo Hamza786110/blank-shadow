@@ -1,0 +1,13 @@
+.admin-orders{max-width:70rem;padding:3rem var(--pad)}
+.admin-orders h1{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:.5rem}
+.admin-orders .intro{color:var(--ink-muted);margin-bottom:2rem}
+.admin-order{padding:1.5rem 0;border-top:1px solid var(--line)}
+.admin-order-head{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.admin-order h2{font-size:1.6rem;margin:0}
+.admin-order p{margin:.4rem 0;color:var(--ink-muted);overflow-wrap:anywhere}
+.admin-order .status{color:var(--gold);margin:.4rem 0}
+.admin-order .cancelled{color:var(--ink-muted)}
+.admin-order .items{color:var(--ink);margin-top:.85rem}
+.admin-order .btn{margin-top:.9rem}
+.admin-message{min-height:1.5rem;color:var(--ink-muted);margin:1rem 0}
+.admin-message.err{color:#d98a7a}

@@ -1,0 +1,66 @@
+/* Intro animation. Every rule is scoped to #intro (or the bs-lock / bs-skip flags on <html>). Used only by index.html. */
+html.bs-lock,html.bs-lock body{overflow:hidden}
+html.bs-skip #intro{display:none}
+/* soft smoky backdrop: the video's edges fade into this, so no hard frame lines show on wide screens */
+#intro{position:fixed;inset:0;z-index:99999;overflow:hidden;cursor:pointer;
+  background:radial-gradient(ellipse 85% 65% at 50% 48%,#18181a 0%,#0a0a0b 55%,#000 100%);
+  clip-path:circle(150% at 50% 46%);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+#intro *{box-sizing:border-box}
+#intro.bs-open{clip-path:circle(0% at 50% 46%)}
+#intro .bs-video{position:absolute;top:0;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:480/854;
+  transform:translateX(-50%);object-fit:cover;background:transparent;opacity:0;transition:opacity 1.2s ease;
+  filter:brightness(.8) contrast(1.8);
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
+          mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);
+  will-change:transform,opacity;
+  animation:bs-push 11s cubic-bezier(.25,.1,.25,1) forwards}
+#intro .bs-video.on{opacity:1}
+/* slow push-in: the logo grows a little over the intro, which also makes it larger on wide screens */
+@keyframes bs-push{from{transform:translateX(-50%) scale(1.04)}to{transform:translateX(-50%) scale(1.14)}}
+@keyframes bs-push-m{from{transform:scale(1)}to{transform:scale(1.05)}}
+/* tall, narrow screens (phones): fill the screen, nothing to feather */
+@media (max-aspect-ratio:480/854){
+  #intro .bs-video{left:0;width:100%;aspect-ratio:auto;transform:none;
+    -webkit-mask-image:none;mask-image:none;mix-blend-mode:normal;animation-name:bs-push-m}
+}
+
+/* gold beam: a lead-in while the video loads */
+#intro .bs-beam{position:absolute;left:50%;top:0;width:2px;height:46%;margin-left:-1px;transform-origin:top;transform:scaleY(0);
+  background:linear-gradient(transparent,#f0d27a);box-shadow:0 0 14px 2px rgba(240,210,122,.6);
+  animation:bs-drop .9s cubic-bezier(.5,0,.2,1) .2s forwards,bs-fade .6s ease 1.5s forwards}
+@keyframes bs-drop{to{transform:scaleY(1)}}
+@keyframes bs-fade{to{opacity:0}}
+
+/* warm gold glow around the logo: strength follows --k (0 to 1), set from the script as the logo turns gold.
+   Change the .4 to make it stronger or softer. */
+#intro::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 30% 46% at 50% 45%,rgba(240,210,122,.55) 0%,rgba(217,172,58,.18) 45%,transparent 72%);
+  opacity:calc(var(--k,0) * .4)}
+#intro.bs-open::after{opacity:0;transition:opacity .4s ease}
+
+/* gold dust that rises once the logo turns gold */
+#intro #bs-embers{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+
+/* tagline under the logo: diamond ornament + artist name */
+#intro .bs-title{position:absolute;left:0;right:0;bottom:max(2.4vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;
+  align-items:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;opacity:0;transition:opacity 1.2s ease;z-index:2}
+#intro .bs-title.bs-show{opacity:1}
+#intro .bs-orn{display:flex;align-items:center;gap:.9rem}
+#intro .bs-orn i{display:block;height:1px;width:clamp(50px,13vw,130px);transform:scaleX(0);transition:transform 1.3s cubic-bezier(.3,.7,.2,1) .3s}
+#intro .bs-orn i:first-child{transform-origin:right;background:linear-gradient(90deg,transparent,#d9ac3a)}
+#intro .bs-orn i:last-child{transform-origin:left;background:linear-gradient(90deg,#d9ac3a,transparent)}
+#intro .bs-orn b{display:block;width:8px;height:8px;background:#f0d27a;box-shadow:0 0 12px rgba(240,210,122,.8);
+  transform:rotate(-180deg) scale(0);transition:transform 1.1s cubic-bezier(.3,.9,.3,1.2)}
+#intro .bs-title.bs-show .bs-orn i{transform:scaleX(1)}
+#intro .bs-title.bs-show .bs-orn b{transform:rotate(45deg) scale(1)}
+#intro .bs-sub{margin-top:.7rem;padding-left:.22em;font-style:italic;font-weight:400;letter-spacing:.22em;color:#cfd3d6;
+  font-size:clamp(.95rem,2vw,1.2rem);text-shadow:0 1px 8px #000}
+
+#intro .bs-ctl{position:absolute;top:1.2rem;color:#cfd3d6;font:italic 400 1.05rem "Cormorant Garamond",Georgia,serif;
+  opacity:.7;background:none;border:0;cursor:pointer;padding:.5rem;text-shadow:0 0 6px #000}
+#intro .bs-ctl{z-index:2;transition:opacity .25s ease}
+#intro .bs-ctl:hover{opacity:1}
+#intro .bs-ctl:focus-visible{outline:2px solid #d9ac3a;outline-offset:3px}
+#intro #bs-snd{left:1.2rem}#intro #bs-skip{right:1.2rem}
+#intro.bs-open .bs-title,#intro.bs-open .bs-ctl{opacity:0;transition:opacity .4s ease}

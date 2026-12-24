@@ -1,395 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AminAhmad Nathwala — International Artist</title>
-<link rel="icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
-<link rel="shortcut icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=Questrial&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blank Shadow · Original paintings by AminAhmad Nathwala</title>
+  <meta name="description"
+    content="Original acrylic and watercolour paintings by AminAhmad Nathwala, Kanodar, North Gujarat. Each work is one of a kind.">
+  <link rel="icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
+
+  <!-- INTRO flag: plays on every normal load. It is skipped for visitors who asked their device to reduce motion,
+       and for deep links such as index.html#contact (someone who clicked "Contact Us" wants the form, not the film). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var force = /introdebug/.test(location.search);   /* add ?introdebug to the address to test */
+      var deep = location.hash.length > 1 || /[?&]enquire=/.test(location.search);
+      if (reduce && !force) console.info('[intro] skipped because this device has "reduce motion" turned on. Add ?introdebug to the address to force it.');
+      d.className += ((reduce || deep) && !force) ? ' bs-skip' : ' bs-lock';
+    })();
+  </script>
+  <noscript>
+    <style>
+      #intro {
+        display: none !important
+      }
+    </style>
+  </noscript>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/intro.css">
 </head>
+
 <body>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
-  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">&#8592;</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="">
-  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">&#8594;</button>
-  <div class="lightbox-counter" id="lightboxCounter"></div>
-</div>
+  <!-- INTRO -->
+  <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Blank Shadow">
+    <video id="bs-video" class="bs-video" src="images/blank-shadow.mp4" muted playsinline preload="auto"
+      aria-label="Blank Shadow logo reveal"></video>
+    <div class="bs-beam"></div>
+    <canvas id="bs-embers"></canvas>
+    <div class="bs-title" id="bs-title">
+      <div class="bs-orn" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="bs-sub">AminAhmad Nathwala</div>
+    </div>
+    <button class="bs-ctl" id="bs-snd" type="button">Sound on</button>
+    <button class="bs-ctl" id="bs-skip" type="button">Skip intro</button>
+  </div>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">
-    <img src="images/blankshadow2-removebg-preview.png" alt="">
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#big-4">big 4</a></li>
-    <li><a href="#awards">Awards</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Acquire</a></li>
-  </ul>
-</nav>
+  <div id="site-header"></div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-art-lines">
-    <svg viewBox="0 0 1400 900" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="700" cy="450" r="350" stroke="#C9A84C" stroke-width=".5"/>
-      <circle cx="700" cy="450" r="500" stroke="#C9A84C" stroke-width=".3"/>
-      <line x1="0" y1="450" x2="1400" y2="450" stroke="#C9A84C" stroke-width=".3"/>
-      <line x1="700" y1="0" x2="700" y2="900" stroke="#C9A84C" stroke-width=".3"/>
-      <line x1="0" y1="0" x2="1400" y2="900" stroke="#C9A84C" stroke-width=".2"/>
-      <line x1="1400" y1="0" x2="0" y2="900" stroke="#C9A84C" stroke-width=".2"/>
-      <polygon points="700,100 1250,750 150,750" stroke="#C9A84C" stroke-width=".4" fill="none"/>
-      <polygon points="700,800 150,150 1250,150" stroke="#C9A84C" stroke-width=".2" fill="none"/>
-    </svg>
-  </div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">Senior Fine Artist · Painter · Multimedia Visual Artist</p>
-    <h1 class="hero-name">AminAhmad<br><em>Nathwala</em></h1>
-    <p class="hero-subtitle">Where Soul Meets Canvas</p>
-    <div class="hero-divider"></div>
-    <a href="#big-4" class="hero-cta">Explore the Collection</a>
-  </div>
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
+  <main>
+    <!-- 1. FRONT: "Hello" + the artist, with the animated portrait.
+         Logged-in visitors read "Hello, <first name>." (home.js fills that in). -->
+    <section class="front" id="front">
+      <div class="front-copy">
+        <p class="eyebrow rise" style="--i:0">The artist · Kanodar, North Gujarat</p>
+        <h1 class="greet">
+          <span class="hello rise" style="--i:1" id="hello">Hello,</span>
+          <span class="iam rise" style="--i:2">I’m <b>AminAhmad Nathwala</b>.</span>
+        </h1>
+        <p class="lede rise" style="--i:3">A painter working from a studio in Kanodar, with a BFA and a Diploma in Fine
+          Arts. My work explores spiritual resonance through transparent watercolour and a bold acrylic palette. Every
+          painting here is one of a kind, and available to collect.</p>
+        <div class="actions rise" style="--i:4">
+          <a class="btn" href="gallery.html">Browse the gallery</a>
+          <a class="btn ghost" href="about.html">Read the full story</a>
+        </div>
+      </div>
+      <div class="front-art" id="portrait">
+        <div class="glow"></div>
+        <div class="ring"></div>
+        <div class="arch">
+          <div class="shift">
+            <img class="photo" src="images/amin1.jpeg" alt="Portrait of AminAhmad Nathwala" width="1868" height="4000"
+              fetchpriority="high">
+          </div>
+        </div>
+        <i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i><i class="mote m4"></i><i
+          class="mote m5"></i>
+      </div>
+    </section>
+    <noscript>
+      <style>
+        .front .rise {
+          opacity: 1 !important
+        }
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-text-col reveal">
-    <p class="about-label">The Artist</p>
-    <h2 class="about-heading">A Vision Born<br>from <em>Colour &amp;<br>Devotion</em></h2>
-    <p class="about-text">I am AminAhmad Nathwala, a Senior Fine Artist and Visual Artist from Kanodar, North Gujarat, India. My creative practice spans across painting, drawing, sketching, illustration, portraiture, installation, mural art, textile design, and graphic arts, including etching, serigraphy, and block printing..</p>
-    <p class="about-text">I am a graduate with a Bachelor of Fine Arts in Painting and a Diploma in Fine Arts from Gujarat’s leading institutions. Over the past 15 years, I have dedicated myself to refining my craft from running my own studio, Hollywood Art, to teaching the next generation of young artists, and competing and winning on national and international stages.</p>
-    <p class="about-text">My work has been recognized across India and internationally, earning gold medals, national rankings, and certificates from some of the country’s most respected art bodies , a testament to a practice built on rigour, sensitivity, and an abiding love for the visual world.</p>
-    <div class="about-stats">
-      <div><div class="stat-number">15+</div><div class="stat-label">Years of Practice</div></div>
-      <div><div class="stat-number">10+</div><div class="stat-label">Major Awards</div></div>
-      <div><div class="stat-number">8+</div><div class="stat-label">Art Disciplines</div></div>
-    </div>
-  </div>
-  <div class="about-portrait reveal">
-    <div class="portrait-frame">
-        <img src="images/amin1.jpeg">
-    </div>
-    <div class="portrait-accent"></div>
-    <div class="portrait-accent2"></div>
-  </div>
-</section>
+        .front .arch {
+          clip-path: none !important
+        }
 
-<!-- EXPERTISE -->
-<section id="expertise">
-  <div class="expertise-inner">
-    <div class="section-header reveal">
-      <p class="section-label">Disciplines</p>
-      <h2 class="section-title">Artistic <em>Expertise</em></h2>
-    </div>
-    <div class="expertise-grid">
-      <div class="expertise-item reveal"><div class="expertise-icon">🖌️</div><div class="expertise-name">Painting</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">✏️</div><div class="expertise-name">Drawing & Sketching</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🖼️</div><div class="expertise-name">Illustration</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">👤</div><div class="expertise-name">Portrait Art</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🏛️</div><div class="expertise-name">Installation Art</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🧱</div><div class="expertise-name">Mural Art</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🧵</div><div class="expertise-name">Textile Design</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🎭</div><div class="expertise-name">Graphic Arts</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">📷</div><div class="expertise-name">Photo Editing</div></div>
-      <div class="expertise-item reveal"><div class="expertise-icon">🎬</div><div class="expertise-name">Multimedia Design</div></div>
-    </div>
-  </div>
-</section>
+        .front .photo {
+          transform: none !important;
+          filter: none !important
+        }
 
-<!-- BIG 4 -->
-<section id="big-4">
-  <div class="section-header reveal">
-    <p class="section-label">Selected Works</p>
-    <h2 class="section-title">The <em>Collection</em></h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="art-card reveal">
-      <img src="images/karbala1.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Warrior of Karbala</div>
-        <div class="art-meta">Acrylic on Canvas · 2021</div>
-        <div class="art-price">1,72,000 ₹</div>
-      </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="images/karbala2.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Eternal Glory</div>
-        <div class="art-meta">Acrylic on Canvas · 2023</div>
-        <div class="art-price">1,10,000 ₹</div>
-      </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="images/karbala3.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">The Last Stand</div>
-        <div class="art-meta">Acrylic on Canvas · 2020</div>
-        <div class="art-price">1,45,000 ₹</div>
-      </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="images/karbala4.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Battle of Karbala</div>
-        <div class="art-meta">Acrylic on Canvas · 2021</div>
-        <div class="art-price">2,78,600 ₹</div>
-      </div>
-    </div>
-  </div>
-  <div style="margin-top:3rem;text-align:center;" class="reveal">
-    <a href="#contact" class="btn-outline">Inquire About a Work</a>
-  </div>
-</section>
+        .front .ring {
+          opacity: .7 !important
+        }
+      </style>
+    </noscript>
 
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="section-header reveal">
-    <p class="section-label">Gallery</p>
-    <h2 class="section-title">Gallery</h2>
-  </div>
-  <div class="gallery-grid">
-    <div class="art-card reveal">
-      <img src="artworks/landscape 1.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
+    <!-- 2. BIG 4: the Karbala series (home.js fills this from the paintings list) -->
+    <section class="block" id="big4">
+      <div class="block-head">
+        <div>
+          <p class="eyebrow">The Karbala series</p>
+          <h2>Big 4</h2>
+        </div>
+        <a class="more" href="gallery.html">View the full gallery →</a>
       </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="artworks/landscape 2.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="artworks/landscape 3.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-    <div class="art-card reveal">
-      <img src="artworks/landscape 4.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-      <div class="art-card reveal">
-      <img src="artworks/landscape 5.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-      <div class="art-card reveal">
-      <img src="artworks/landscape 6.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-        <div class="art-card reveal">
-      <img src="artworks/landscape 7.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0.9;">
-      <div class="art-overlay"></div>
-      <div class="art-info">
-        <div class="art-title">Water Color Landscape Painting , 2025</div>
-        <div class="art-meta">Watercolor · 2025</div>
-        <div class="art-price">2,500 ₹</div>
-      </div>
-    </div>
-  </div>
-  <div style="margin-top:3rem;text-align:center;" class="reveal">
-    <a href="#contact" class="btn-outline">Inquire About a Work</a>
-  </div>
-</section>
+      <div class="big4" id="picks"></div>
+    </section>
 
-<!-- AWARDS -->
-<section id="awards">
-  <div class="section-header reveal">
-    <p class="section-label">Recognition</p>
-    <h2 class="section-title">Awards &amp; <em>Honours</em></h2>
-  </div>
-  <div class="awards-grid">
-    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2024</div><div class="award-title">KALA NAKSHTHRA Award — IAF Annual Awards</div><p class="award-body">Awarded the prestigious Certificate of KALA NAKSHTHRA for excellence in achievement in the Art Industry by Indian Art Factory at the IAF Annual Awards 2024.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2024</div><div class="award-title">Nandalal Boss Icon Award — Kala Kutumbh Foundation</div><p class="award-body">Awarded Gold position in the 29th International Online Art Competition 2024 (Nandalal Boss Icon Award) by Kala Kutumbh Foundation, Ajmer.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🏆</div><div class="award-year">2024</div><div class="award-title">Vande Mataram Award — Anuragyam, New Delhi</div><p class="award-body">Received the Vande Mataram Award 2024 from Anuragyam, New Delhi, in recognition of outstanding contribution to Art &amp; Craft.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥇</div><div class="award-year">2025</div><div class="award-title">Vande Mataram Award 2025 — Anuragyam, New Delhi</div><p class="award-body">Awarded the Vande Mataram Award 2025 by Anuragyam, New Delhi, India, for continued excellence and remarkable contributions to the arts.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🏅</div><div class="award-year">2025</div><div class="award-title">1st Position — Kalakusum International Online Art Exhibition</div><p class="award-body">Won first place in the Kalakusum International Online Art Exhibition 2025, organised by Kalakusum Art Gallery.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🏆</div><div class="award-year">2023</div><div class="award-title">1st Rank — National Art Contest</div><p class="award-body">Awarded Certificate of Appreciation for excellent performance and securing 1st Rank in the National Art Contest 2023, competing against artists across India.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥈</div><div class="award-year">2023</div><div class="award-title">2nd Position — Kalakusum National Level Online Art Competition</div><p class="award-body">Secured 2nd position in the National Level Online Art Competition and Exhibition by Kalakusum Art Gallery.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥉</div><div class="award-year">2023</div><div class="award-title">3rd Prize — 4th International Child Art Competition, Anuragyam</div><p class="award-body">Won 3rd Prize (Group D) in the 4th International Child Art Competition &amp; Exhibition 2023, among 2000+ artists from across the world, organised by Anuragyam, New Delhi.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🥉</div><div class="award-year">2024</div><div class="award-title">Bronze Medal — 27 Art Point National Online Art Competition</div><p class="award-body">Won Bronze Medal in the 9th All India Online Art Competition held by 27 Art Point for the year 2024.</p></div>
-    <div class="award-card reveal"><div class="award-icon">🌍</div><div class="award-year">2022</div><div class="award-title">7th Place — International Art Contest</div><p class="award-body">Awarded Certificate of Appreciation for securing 7th place in the International Art Contest held in May 2022, among competitors from across the globe.</p></div>
-  </div>
-</section>
+    <!-- 3. HONORS -->
+    <section class="block" id="honors">
+      <h2>Honors &amp; certifications</h2>
+      <p class="sub">A selection of recognitions. The complete list is on the Honors page.</p>
+      <ul class="honors" id="honors-list"></ul>
+      <a class="more" href="honors.html">View complete certifications &amp; awards →</a>
+    </section>
 
-<!-- AWARD PHOTOS -->
-<section id="award-photos">
-  <div class="award-photos-inner">
-    <div class="section-header reveal">
-      <p class="section-label">In the Spotlight</p>
-      <h2 class="section-title">Moments of <em>Triumph</em></h2>
-    </div>
-    <div class="award-photos-grid">
-      <div class="award-photo-item reveal" onclick="openLightbox(0)">
-        <img src="images/award1.jpeg" alt="IAF Annual Awards 2024 — KALA NAKSHTHRA Award">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(1)">
-        <img src="images/award2.jpeg" alt="Nandalal Boss Icon Award 2024">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(2)">
-        <img src="images/award3.jpeg" alt="Vande Mataram Award 2024">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(3)">
-        <img src="images/award4.jpeg" alt="National Art Contest 1st Rank">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(4)">
-        <img src="images/award5.jpeg" alt="27 Art Point Bronze Medal 2024">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(5)">
-        <img src="images/award6.jpeg" alt="Kalakusum 2nd Position">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(6)">
-        <img src="images/award7.jpeg" alt="Award Collection">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(7)">
-        <img src="images/award8.jpeg" alt="Featured in Anuragyam Coffee Table Book">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(8)">
-        <img src="images/award9.jpeg" alt="Vande Mataram Award 2025">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(9)">
-        <img src="images/award10.jpeg" alt="Kalakusum 1st Position 2025">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(10)">
-        <img src="images/award11.jpeg" alt="4th International Child Art Competition 3rd Prize">
-        <div class="award-photo-shine"></div>
-      </div>
-      <div class="award-photo-item reveal" onclick="openLightbox(11)">
-        <img src="images/award12.jpeg" alt="Amrita Sher Gil Award — Indian Art Carnival">
-      <div class="award-photo-shine"></div>
-</div>
-    </div>
-  </div>
-</section>
+    <!-- 4. WORDS FROM THE COMMUNITY (rotates by itself; the quotes live in js/testimonials-data.js) -->
+    <section class="block community" id="community" aria-label="Words from the community">
+      <p class="eyebrow">Words from the community</p>
+      <div class="tslides" id="tslides" aria-live="off"></div>
+      <div class="tdots" id="tdots"></div>
+    </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="certs-inner">
-    <div class="section-header reveal">
-      <p class="section-label">Credentials</p>
-      <h2 class="section-title"><em>Education</em> &amp;<br>Academic Honours</h2>
-    </div>
-    <div class="certs-list">
-      <div class="cert-item reveal"><div class="cert-num">01</div><div><div class="cert-name">Bachelor of Fine Arts — Painting</div><p class="cert-body">New Progressive College of Fine Arts, Mehsana (2008–2012). Graduated with First Class grade, specialising in painting with a strong foundation in classical and contemporary techniques.</p></div></div>
-      <div class="cert-item reveal"><div class="cert-num">02</div><div><div class="cert-name">Diploma in Fine Arts</div><p class="cert-body">State Examination Board, Government of Gujarat Art Examination (March–April 2012). Completed with First Class grade, demonstrating excellence across multiple fine art disciplines.</p></div></div>
-      <div class="cert-item reveal"><div class="cert-num">03</div><div><div class="cert-name">Certificate of Merit — Creative Photography</div><p class="cert-body">Awarded at the college level from The New Progressive College of Fine Arts, Mehsana in 2012, recognising outstanding creative vision and technical skill in photography.</p></div></div>
-      <div class="cert-item reveal"><div class="cert-num">04</div><div><div class="cert-name">Government of India — Arts Participation Certificate</div><p class="cert-body">Awarded Certificate of Appreciation by the Government of India for participation in national and international art contests, affirming contribution to India's cultural landscape.</p></div></div>
-      <div class="cert-item reveal"><div class="cert-num">05</div><div><div class="cert-name">SK's The Lines &amp; Curves — Indian Art Factory</div><p class="cert-body">Recognised and awarded in the online Art Contest by SK's The Lines &amp; Curves, Indian Art Factory, for exceptional skill and creative expression in fine art.</p></div></div>
-      <div class="cert-item reveal"><div class="cert-num">06</div><div><div class="cert-name">Photography Award — Taluka Uva Utsav</div><p class="cert-body">Awarded Second Place in Photography Competition at the Taluka Uva Utsav in 2007 — an early recognition of an artistic eye that would go on to earn national and international acclaim.</p></div></div>
-    </div>
-  </div>
-</section>
+    <!-- 5. ENQUIRY (posts to Formspree, same endpoint as the original site) -->
+    <section class="block enquiry" id="contact">
+      <div class="enquiry-inner">
+        <p class="eyebrow">Acquire a work</p>
+        <h2>Begin the <em>Conversation</em></h2>
+        <p class="enquiry-intro">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish
+          to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="section-label">Words from the Community</div>
-  <div class="testimonial-quote" id="quoteText">His portraits carry a kind of silence — as though the subject is still breathing inside the canvas. I have never seen anything like it.</div>
-  <div class="testimonial-author" id="quoteAuthor">— Art Collector</div>
-  <div class="testimonial-role" id="quoteRole">Gujarat, India</div>
-  <div class="testimonial-dots">
-    <div class="dot active" onclick="changeTestimonial(0)"></div>
-    <div class="dot" onclick="changeTestimonial(1)"></div>
-    <div class="dot" onclick="changeTestimonial(2)"></div>
-  </div>
-</section>
+        <form class="enquiry-form" id="enquiry-form" action="https://formspree.io/f/xpprojvg" method="POST">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="first_name">First Name</label><input
+                class="form-input" id="first_name" type="text" name="first_name" placeholder="Your first name"
+                autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="last_name">Last Name</label><input class="form-input"
+                id="last_name" type="text" name="last_name" placeholder="Your last name" autocomplete="family-name"
+                required></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="email">Email Address</label><input class="form-input"
+              id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required></div>
+          <div class="form-group">
+            <label class="form-label" for="enquiry_type">Nature of Enquiry</label>
+            <select class="form-input" id="enquiry_type" name="enquiry_type">
+              <option value="">Select a category</option>
+              <option>Purchase an Existing Work</option>
+              <option>Commission a New Work</option>
+              <option>Portrait Commission</option>
+              <option>Mural / Installation Project</option>
+              <option>Exhibition / Collaboration</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="message">Your Message</label><textarea
+              class="form-input" id="message" name="message"
+              placeholder="Share which work has caught your eye, or describe the vision you carry..."
+              required></textarea></div>
+          <input type="hidden" name="_subject" value="New enquiry from the Blank Shadow website">
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit" id="enquiry-btn">Send Enquiry</button>
+          <p class="form-note" id="enquiry-note" role="status"></p>
+        </form>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="section-header reveal">
-      <p class="section-label">Acquire a Work</p>
-      <h2 class="section-title">Begin the <em>Conversation</em></h2>
-    </div>
-    <p class="contact-intro reveal">Whether you wish to acquire a specific piece, commission a bespoke work, or simply wish to connect — AminAhmad welcomes every inquiry with care and personal attention.</p>
-    <form class="contact-form reveal" action="https://formspree.io/f/mnjojgqa" method="POST">
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">First Name</label><input class="form-input" type="text" name="first_name" placeholder="Your first name" required></div>
-        <div class="form-group"><label class="form-label">Last Name</label><input class="form-input" type="text" name="last_name" placeholder="Your last name" required></div>
+        <dl class="direct">
+          <div>
+            <dt>Email</dt>
+            <dd><a id="contact-mail" href="#"></a></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><a id="contact-tel" href="#"></a></dd>
+          </div>
+          <div>
+            <dt>Studio</dt>
+            <dd>Kanodar, Palanpur<br>North Gujarat, India</dd>
+          </div>
+        </dl>
       </div>
-      <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" name="email" placeholder="your@email.com" required></div>
-      <div class="form-group">
-        <label class="form-label">Nature of Enquiry</label>
-        <select class="form-select form-input" name="enquiry_type">
-          <option value="">Select a category</option>
-          <option>Purchase an Existing Work</option>
-          <option>Commission a New Work</option>
-          <option>Portrait Commission</option>
-          <option>Mural / Installation Project</option>
-          <option>Exhibition / Collaboration</option>
-          <option>General Enquiry</option>
-        </select>
-      </div>
-      <div class="form-group"><label class="form-label">Your Message</label><textarea class="form-textarea form-input" name="message" placeholder="Share which work has caught your eye, or describe the vision you carry..."></textarea></div>
-      <button class="btn-submit" type="submit">Send Enquiry</button>
-    </form>
-    <div class="contact-direct reveal">
-      <div><div class="contact-method-label">Email</div><div class="contact-method-value"><a href="mailto:adsn.hollywood@gmail.com">dsn.hollywood@gmail.com</a></div></div>
-      <div><div class="contact-method-label">Phone</div><div class="contact-method-value"><a href="tel:+918200718011">+91 82007 18011</a></div></div>
-      <div><div class="contact-method-label">Studio</div><div class="contact-method-value">Kanodar, Palanpur<br>North Gujarat, India</div></div>
-    </div>
-  </div> 
-</section>
+    </section>
+  </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">AminAhmad Nathwala</div>
-  <div class="footer-copy">© 2025 AminAhmad Nathwala. All rights reserved.</div>
-  <div class="footer-social">
-    <a href="https://www.instagram.com/artist_amin72/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.linkedin.com/in/amin-nathwala-aba1b6178/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:dsn.hollywood@gmail.com">Email</a>
-  </div>
-</footer>
-<script src="js/main.js" defer></script>
+  <div id="site-footer"></div>
+  <script src="js/paintings-data.js"></script>
+  <script src="js/honors-data.js"></script>
+  <script src="js/testimonials-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/enquiry.js"></script>
+  <script src="js/intro.js"></script>
 </body>
+
 </html>

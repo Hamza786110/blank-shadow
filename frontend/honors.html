@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honors &amp; certifications · Blank Shadow</title>
+  <meta name="description" content="Awards, certifications and academic honours of AminAhmad Nathwala.">
+  <link rel="icon" href="images/blankshadow2-removebg-preview.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/honors.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Recognition</p>
+      <h1>Honors &amp; certifications</h1>
+      <p class="sub">Awards won in national and international art competitions, and the education behind the work.</p>
+    </section>
+
+    <section class="block" id="awards">
+      <h2>Awards</h2>
+      <ol class="entries" id="awards-list"></ol>
+    </section>
+
+    <section class="block" id="education">
+      <h2>Education &amp; academic honours</h2>
+      <ol class="entries" id="credentials-list"></ol>
+    </section>
+
+    <section class="block" id="moments">
+      <h2>Moments of triumph</h2>
+      <p class="sub">Tap a photo to see it larger.</p>
+      <div class="photos" id="photos"></div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Award photo">
+    <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
+  </dialog>
+
+  <div id="site-footer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/honors-data.js"></script>
+  <script src="js/honors.js"></script>
+</body>
+</html>
