@@ -3,7 +3,7 @@
 
 // Local dev: the API is on port 8000 of whatever host you opened the site from, so the refresh cookie stays same-site.
 // Production: put your deployed FastAPI URL below.
-const PROD_API = "https://YOUR-API.onrender.com";
+const PROD_API = "";
 const BS_API = ["localhost", "127.0.0.1"].includes(location.hostname) ? `http://${location.hostname}:8000` : PROD_API;
 
 let accessToken = null;    // lives in memory only; restored on every page load from the HttpOnly refresh cookie
