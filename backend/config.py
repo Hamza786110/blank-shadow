@@ -24,6 +24,6 @@ class Settings(BaseSettings):
     email_from: str | None = None
     studio_email: str = "blankshadow19@gmail.com"
     admin_email: str = "blankshadow19@gmail.com"
-
+    show_docs:bool=False
 
 settings = Settings()

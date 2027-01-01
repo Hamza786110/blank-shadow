@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     database.close()
 
 
-app = FastAPI(lifespan=lifespan)
+app = FastAPI(lifespan=lifespan,docs_url="/docs" if settings.show_docs else None)
 app.include_router(auth_controller.router)
 app.include_router(order_controller.router)
 
